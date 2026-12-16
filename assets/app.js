@@ -54,7 +54,6 @@ const I18N = {
     regionSuwon: "수원시",
     regionOther: "기타 지역 (지자체 확인 필요)",
     regionInfoTitle: "이 지역의 분리배출 차이",
-    regionSourcesTitle: "공식 출처",
     regionUpdated: "확인 기준일",
     regionApplied: (name) => `📍 ${name} 규칙 적용`,
     regionUnsupported: (name) => `📍 ${name} · 지역별 규칙 없음`,
@@ -103,7 +102,6 @@ const I18N = {
     regionSuwon: "Suwon",
     regionOther: "Other region (check your local office)",
     regionInfoTitle: "Local disposal differences",
-    regionSourcesTitle: "Official sources",
     regionUpdated: "Checked",
     regionApplied: (name) => `📍 ${name} rules applied`,
     regionUnsupported: (name) => `📍 ${name} · no local rules`,
@@ -316,32 +314,6 @@ function renderRegionInfo() {
     bodyEl.appendChild(ul);
   }
 
-  const sources = (info.sources || []).filter((s) => s && s.url);
-  if (sources.length) {
-    const st = document.createElement("p");
-    st.className = "region-sources-title";
-    st.textContent = t("regionSourcesTitle");
-    bodyEl.appendChild(st);
-    const ul = document.createElement("ul");
-    ul.className = "region-sources";
-    sources.forEach((s) => {
-      const li = document.createElement("li");
-      const a = document.createElement("a");
-      a.href = s.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = lang === "ko" ? s.label : (s.label_en || s.label);
-      li.appendChild(a);
-      if (s.date) {
-        const span = document.createElement("span");
-        span.className = "source-date";
-        span.textContent = ` (${s.date})`;
-        li.appendChild(span);
-      }
-      ul.appendChild(li);
-    });
-    bodyEl.appendChild(ul);
-  }
 
   if (info.supported && info.updated) {
     const upd = document.createElement("p");

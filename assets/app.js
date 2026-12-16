@@ -1,4 +1,4 @@
-// 버리기 전 3초 — 프론트엔드
+// 이거, 어디에 버릴까요? (BinScan) — 프론트엔드
 // 사진(또는 품목 이름, 쉼표로 여러 품목)을 /api/classify로 보내고, 품목별 판정 카드를 그린다.
 // 모든 판단은 서버의 규칙 데이터에서 온다. 이 파일은 화면·언어 전환·지역 전환만 담당한다.
 
@@ -37,9 +37,9 @@ const MATERIAL_EN = {
 
 const I18N = {
   ko: {
-    docTitle: "버리기 전 3초 — 분리배출 판정",
-    title: "버리기 전 3초",
-    sub: "사진 한 장이면 <b>재활용인지</b> 끝납니다. 여러 품목도 한 번에, 우리 동네 기준으로.",
+    docTitle: "이거, 어디에 버릴까요?",
+    title: "이거, 어디에 버릴까요?",
+    sub: "사진을 찍거나 품목을 검색해 보세요. 우리 동네 분리배출 방법을 알려드릴게요.",
     metaLoading: "규칙 데이터 불러오는 중…",
     metaError: "규칙 정보를 불러오지 못했어요 (오프라인일 수 있어요)",
     metaLine: (m, cats) =>
@@ -94,9 +94,9 @@ const I18N = {
     footer: "규칙 기준: 환경부 분리배출 가이드와 7개 지자체 공식 안내 요약 · 기준일 2026-12-16. 수거 요일·방법은 지자체마다 다를 수 있어요. 최종 확인은 관할 구청 안내.",
   },
   en: {
-    docTitle: "Three Seconds Before You Throw — BinScan",
-    title: "Three Seconds Before You Throw",
-    sub: "One photo tells you whether <b>it's recyclable</b> — several items at once, by your local district's rules.",
+    docTitle: "Where should I throw this?",
+    title: "Where should I throw this?",
+    sub: "Take a photo or search an item. I'll show you how to recycle it in your neighborhood.",
     metaLoading: "Loading rule data…",
     metaError: "Could not load rule information (you may be offline)",
     metaLine: (m, cats) =>

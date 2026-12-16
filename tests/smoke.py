@@ -341,7 +341,25 @@ try:
 
     with urllib.request.urlopen(base + "/", timeout=5) as r:
         html = r.read().decode()
-    check("index.html 서빙", "버리기 전 3초" in html)
+    check("index.html 서빙", "이거, 어디에 버릴까요?" in html)
+    check(
+        "index.html 새 부제 문구",
+        "사진을 찍거나 품목을 검색해 보세요. 우리 동네 분리배출 방법을 알려드릴게요." in html,
+    )
+    with urllib.request.urlopen(base + "/assets/app.js", timeout=5) as r:
+        js = r.read().decode()
+    check(
+        "app.js 한·영 제목·부제 문구",
+        all(
+            s in js
+            for s in (
+                "이거, 어디에 버릴까요?",
+                "Where should I throw this?",
+                "사진을 찍거나 품목을 검색해 보세요. 우리 동네 분리배출 방법을 알려드릴게요.",
+                "Take a photo or search an item. I'll show you how to recycle it in your neighborhood.",
+            )
+        ),
+    )
     check("index.html에 직접 입력 UI", 'id="manual"' in html)
     check("index.html KO|EN 토글", 'data-lang="ko"' in html and 'data-lang="en"' in html)
     check("index.html 지역 선택 확장", all(n in html for n in expected_regions) and 'id="regionInfo"' in html)

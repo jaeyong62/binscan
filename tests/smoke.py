@@ -145,9 +145,15 @@ check("모르는 품목에 '확인 필요' 안내 포함", any("찾지 못했습
 check("모르는 품목 영어 안내 포함", res.get("category_en") == "Needs Check" and any("No disposal rule" in s for s in res.get("steps_en", [])))
 res_chop = core.classify({"item_name": "나무젓가락"})
 check(
-    "규칙 없는 흔한 품목도 영어 표시 이름 제공",
-    res_chop.get("item_name_en") == "Wooden chopsticks" and any("Wooden chopsticks" in s for s in res_chop.get("steps_en", [])),
-    str(res_chop.get("item_name_en")),
+    "나무젓가락 → 종량제 규칙·영어 표시 이름",
+    res_chop.get("category") == "종량제" and res_chop.get("rule_id") == "small-disposable"
+    and res_chop.get("item_name_en") == "Wooden chopsticks" and bool(res_chop.get("steps_en")),
+    f"{res_chop.get('category')} / {res_chop.get('rule_id')} / {res_chop.get('item_name_en')}",
+)
+check(
+    "확인 필요 안내에서 '확인되지 않은 정보는 알려 드리지 않습니다' 문구 제거",
+    all("확인되지 않은 정보" not in s for s in res["steps"] + res["steps_en"])
+    and all("We do not give unverified information" not in s for s in res["steps_en"]),
 )
 
 # all five category labels in English
@@ -163,10 +169,10 @@ got_ids = [it.get("rule_id") for it in res.get("items", [])]
 got_cats = [it.get("category") for it in res.get("items", [])]
 check(
     "쉼표 다중 품목 3개 → 각각 판정",
-    res.get("count") == 3 and got_ids == ["pet-clear", "cup-noodle", None] and got_cats == ["재활용", "재활용", "확인 필요"],
+    res.get("count") == 3 and got_ids == ["pet-clear", "cup-noodle", "small-disposable"] and got_cats == ["재활용", "재활용", "종량제"],
     f"{got_ids} / {got_cats}",
 )
-check("다중 품목 응답에 품목별 영어 제목", res["items"][0].get("item_name_en") == "Clear PET bottle" and res["items"][1].get("item_name_en") == "Cup noodle container")
+check("다중 품목 응답에 품목별 영어 제목", res["items"][0].get("item_name_en") == "Clear PET bottle" and res["items"][1].get("item_name_en") == "Cup noodle container" and res["items"][2].get("item_name_en") == "Wooden chopsticks")
 
 res = core.classify({"item_name": "컵라면 용기, 배달 용기", "soiled": True})
 check(
@@ -188,7 +194,7 @@ res_one = core.classify({"item_name": "투명 페트병"})
 v = res_one["items"][0]["variants"]
 check(
     "오염 분기 없는 품목도 토글 시 일반 주의 추가",
-    v["soiled"]["category"] == "재활용" and any("종량제로 배출해야 할 수 있습니다" in c for c in v["soiled"]["cautions"])
+    v["soiled"]["category"] == "재활용" and any("종량제로 배출해야 합니다" in c for c in v["soiled"]["cautions"])
     and any("paid waste bag" in c for c in v["soiled"]["cautions_en"]),
 )
 check("최대 5개 제한", core.classify({"item_name": "투명 페트병, 우유팩, 캔, 건전지, 마스크, 칫솔, 옷"})["count"] == 5)
@@ -273,6 +279,76 @@ os.environ.pop("GEMINI_API_KEY", None)
 res = core.classify({"image_base64": "Zm9v", "mime": "image/jpeg"})
 check("키 없음 → 데모 응답", res["mode"] == "demo" and res["category"] == "재활용", res.get("item_name", ""))
 check("데모 응답도 items 배열 포함", isinstance(res.get("items"), list) and len(res["items"]) == 1)
+
+# ---------- 3e. everyday synonyms ----------
+synonym_expect = {
+    "페트병": ("pet-clear", "재활용"),
+    "생수병": ("pet-clear", "재활용"),
+    "음료수병": ("pet-clear", "재활용"),
+    "플라스틱 병": ("pet-clear", "재활용"),
+    "캔": ("can-metal", "재활용"),
+    "택배상자": ("paper-box", "재활용"),
+    "종이상자": ("paper-box", "재활용"),
+    "비닐봉투": ("vinyl", "재활용"),
+    "나무젓가락": ("small-disposable", "종량제"),
+    "고무장갑": ("small-disposable", "종량제"),
+    "칫솔": ("toothbrush", "종량제"),
+}
+bad_syn = []
+for word, (rid, cat) in synonym_expect.items():
+    out = core.classify({"item_name": word})
+    if out.get("rule_id") != rid or out.get("category") != cat:
+        bad_syn.append(f"{word}→{out.get('rule_id')}/{out.get('category')}")
+check("일상 동의어 11종이 정확한 규칙으로 매칭", not bad_syn, ", ".join(bad_syn) or f"{len(synonym_expect)}/{len(synonym_expect)}")
+pet = core.classify({"item_name": "페트병"})
+check(
+    "페트병 → 투명 페트병 라벨 제거·압착 단계 포함",
+    "라벨" in " ".join(pet["steps"]) and "찌그러뜨려" in " ".join(pet["steps"]),
+    " / ".join(pet["steps"])[:90],
+)
+check(
+    "페트병 영어 안내",
+    pet.get("category_en") == "Recycle" and any("label" in s.lower() for s in pet.get("steps_en", [])),
+)
+
+# ---------- 3f. universal material fallback for unlisted items ----------
+u = core.classify({"item_name": "푸른 덮개", "materials": ["PP"]})
+check(
+    "미등록 품목 + 재질 후보(PP) → 보편 원칙 재활용",
+    u.get("category") == "재활용" and u.get("rule_id") == "universal-recycle"
+    and "환경부 보편 분리배출 원칙" in u.get("source", "") and "Universal Ministry" in u.get("source_en", ""),
+    f"{u.get('category')} / {u.get('rule_id')} / {u.get('source')}",
+)
+check(
+    "보편 안내 단계 한·영 모두 제공",
+    len(u.get("steps", [])) >= 3 and len(u.get("steps_en", [])) == len(u.get("steps", [])) and bool(u.get("cautions_en")),
+)
+u_bag = core.classify({"item_name": "정체불명 조각", "materials": ["복합재질"]})
+check("미등록 품목 + 복합재질 → 보편 원칙 종량제", u_bag.get("category") == "종량제" and u_bag.get("rule_id") == "universal-bag")
+u_soiled = core.classify({"item_name": "푸른 덮개", "materials": ["PP"], "soiled": True})
+check("미등록 재활용 품목 + 오염 → 종량제", u_soiled.get("category") == "종량제" and u_soiled.get("rule_id") == "universal-recycle-soiled")
+u_text = core.classify({"item_name": "유리 화분"})
+check("텍스트 재질 단서(유리) → 보편 원칙 재활용", u_text.get("category") == "재활용" and u_text.get("rule_id") == "universal-recycle", str(u_text.get("rule_id")))
+u_small = core.classify({"item_name": "일회용 종이컵"})
+check("텍스트 성격 단서(일회용) → 보편 원칙 종량제", u_small.get("category") == "종량제" and u_small.get("rule_id") == "universal-bag", str(u_small.get("rule_id")))
+u_special = core.classify({"item_name": "정체불명 동전형 물체", "materials": ["배터리"]})
+check("재질 후보(배터리) → 전용 수거함 보편 안내", u_special.get("category") == "전용 수거함" and u_special.get("rule_id") == "universal-special")
+u_vision = core.classify({"items": [{"name": "알 수 없는 통", "materials": [{"name": "PP", "confidence": 0.9}], "confidence": 0.8}]})
+check(
+    "비전 응답(재질 후보)에도 보편 기준 적용",
+    u_vision["items"][0]["category"] == "재활용" and u_vision["items"][0]["rule_id"] == "universal-recycle",
+)
+u_en = core.classify({"item_name": "unnamed plastic tray", "materials": ["PP"]})
+check("영문 미등록 품목도 재질 보편 기준 안내", u_en.get("category_en") == "Recycle" and u_en.get("rule_id") == "universal-recycle")
+blur = core.classify({"items": [{"name": "흐린 물체", "materials": ["PP"], "confidence": 0.1}]})
+check("흐린 사진(확신도 낮음)은 확인 필요 유지", blur["items"][0]["category"] == "확인 필요")
+rocket = core.classify({"item_name": "우주선 연료 탱크"})
+check("우주선 연료 탱크는 보편 기준 없이 확인 필요 유지", rocket["category"] == "확인 필요" and rocket.get("rule_id") is None)
+check(
+    "오염 주의 문구 단정형",
+    core.SOILED_GENERAL_KO == "오염이 심하면 재활용 대신 종량제로 배출해야 합니다."
+    and core.SOILED_GENERAL_EN == "If heavily soiled, throw it in a paid waste bag instead of recycling.",
+)
 
 # ---------- 4. HTTP surface (dev_server) ----------
 with socket.socket() as s:
@@ -369,6 +445,23 @@ try:
     check("index.html에 직접 입력 UI", 'id="manual"' in html)
     check("index.html KO|EN 토글", 'data-lang="ko"' in html and 'data-lang="en"' in html)
     check("index.html 지역 선택 확장", all(n in html for n in expected_regions) and 'id="regionInfo"' in html)
+    check(
+        "index.html 푸터 고지 문구 제거",
+        "<footer" not in html and "규칙 기준:" not in html and "7개 지자체 공식 안내 요약" not in html,
+    )
+    check(
+        "index.html 상단 메타 새 한 줄 문구",
+        "지자체 분리배출 기준 적용 · 환경부 가이드 참고 · 2026.12.16 업데이트" in html,
+    )
+    check(
+        "app.js 판정 카드 출처줄 제거·새 메타 문구",
+        "pSrc" not in js and "noteLocalVariation" not in js
+        and "Local municipal rules applied · Ministry of Environment guide · Updated 2026.12.16" in js,
+    )
+    check(
+        "app.js에 모호한 '~할 수 있습니다'·'~일 수 있어요' 문구 없음",
+        all(s not in js for s in ("종량제로 배출해야 할 수", "다를 수 있어요", "오프라인일 수 있어요", "수거 방법이 다를 수")),
+    )
 finally:
     proc.terminate()
     proc.wait(timeout=5)

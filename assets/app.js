@@ -41,12 +41,9 @@ const I18N = {
     brand: "어디버림",
     title: "이거, 어디에 버릴까요?",
     sub: "사진을 찍거나 품목을 검색해 보세요. 우리 동네 분리배출 방법을 알려드릴게요.",
-    metaLoading: "규칙 데이터 불러오는 중…",
-    metaError: "규칙 정보를 불러오지 못했어요 (오프라인일 수 있어요)",
-    metaLine: (m, cats) =>
-      `규칙 ${m.rules_count}개 (${cats}) · ${m.rules_source} · ${m.rules_updated} 기준 · ` +
-      (m.key_configured ? "사진 판정 사용" : "사진 판정 키 미설정(직접 입력 가능)") +
-      ` · 지역 ${m.regions_count}곳`,
+    metaLoading: "지자체 분리배출 기준 적용 · 환경부 가이드 참고 · 2026.12.16 업데이트",
+    metaError: "지자체 분리배출 기준 적용 · 환경부 가이드 참고 · 2026.12.16 업데이트",
+    metaLine: "지자체 분리배출 기준 적용 · 환경부 가이드 참고 · 2026.12.16 업데이트",
     regionLabel: "지역",
     regionSeoul: "서울특별시",
     regionBusan: "부산광역시",
@@ -83,28 +80,19 @@ const I18N = {
     materialsLabel: "재질 후보",
     confidence: "확신도",
     itemSoiledLabel: "헹구기 번거로워요",
-    noteLocalVariation: "지역에 따라 수거 방법이 다를 수 있어요",
-    noteDemo: "데모 응답(서버에 AI 키 없음)",
-    noteManual: "품목명 직접 입력",
-    rulePrefix: "규칙",
-    guidelinesPrefix: "기준",
     statsTitle: "내가 헷갈린 품목 TOP3",
     statsEmpty: "아직 기록이 없어요",
     statsHint: "이 기기에만 저장됩니다. 같은 실수를 줄이는 데 씁니다.",
     statsCount: (label, n) => `${label} — ${n}번`,
-    footer: "규칙 기준: 환경부 분리배출 가이드와 7개 지자체 공식 안내 요약 · 기준일 2026-12-16. 수거 요일·방법은 지자체마다 다를 수 있어요. 최종 확인은 관할 구청 안내.",
   },
   en: {
     docTitle: "Where should I throw this?",
     brand: "WhereToThrow",
     title: "Where should I throw this?",
     sub: "Take a photo or search an item. I'll show you how to recycle it in your neighborhood.",
-    metaLoading: "Loading rule data…",
-    metaError: "Could not load rule information (you may be offline)",
-    metaLine: (m, cats) =>
-      `${m.rules_count} rules (${cats}) · ${m.rules_source_en || m.rules_source} · updated ${m.rules_updated} · ` +
-      (m.key_configured ? "photo verdict on" : "photo key not set (typed lookup available)") +
-      ` · ${m.regions_count} regions`,
+    metaLoading: "Local municipal rules applied · Ministry of Environment guide · Updated 2026.12.16",
+    metaError: "Local municipal rules applied · Ministry of Environment guide · Updated 2026.12.16",
+    metaLine: "Local municipal rules applied · Ministry of Environment guide · Updated 2026.12.16",
     regionLabel: "Region",
     regionSeoul: "Seoul",
     regionBusan: "Busan",
@@ -141,16 +129,10 @@ const I18N = {
     materialsLabel: "Material candidates",
     confidence: "confidence",
     itemSoiledLabel: "Rinsing is a hassle",
-    noteLocalVariation: "Collection rules may vary by district",
-    noteDemo: "Demo response (no AI key on server)",
-    noteManual: "Typed item name",
-    rulePrefix: "Rule",
-    guidelinesPrefix: "Guidelines",
     statsTitle: "My confusing items TOP 3",
     statsEmpty: "No records yet",
     statsHint: "Stored on this device only. Used to stop repeating the same mistake.",
     statsCount: (label, n) => `${label} — ${n}×`,
-    footer: "Rule sources: Ministry of Environment separation guide and official guidance from 7 local governments · rules updated 2026-12-16. Collection days and methods differ by municipality; confirm with your district office.",
   },
 };
 
@@ -265,16 +247,8 @@ function soiled() {
 }
 
 function renderMeta() {
-  if (metaData) {
-    const cats = Object.entries(metaData.categories || {})
-      .map(([k, v]) => `${lang === "ko" ? k : (CATEGORY_EN[k] || k)} ${v}`)
-      .join(" · ");
-    metaEl.textContent = t("metaLine")(metaData, cats);
-  } else if (metaFailed) {
-    metaEl.textContent = t("metaError");
-  } else {
-    metaEl.textContent = t("metaLoading");
-  }
+  if (!metaEl) return;
+  metaEl.textContent = t("metaLine");
 }
 
 function renderRegionInfo() {
@@ -472,18 +446,6 @@ function buildItemCard(item, index) {
     });
     details.appendChild(ul);
   }
-
-  const pSrc = document.createElement("p");
-  pSrc.className = "source";
-  const notes = [];
-  if (st.local_variation) notes.push(t("noteLocalVariation"));
-  if (lastData.mode === "demo") notes.push(t("noteDemo"));
-  if (lastData.mode === "manual") notes.push(t("noteManual"));
-  if (st.rule_id) notes.push(`${t("rulePrefix")} ${st.rule_id}`);
-  if (lastData.rules_updated) notes.push(`${t("guidelinesPrefix")} ${lastData.rules_updated}`);
-  const srcText = lang === "ko" ? st.source : (st.source_en || st.source);
-  pSrc.textContent = [srcText, ...notes].filter(Boolean).join(" · ");
-  details.appendChild(pSrc);
 
   return card;
 }

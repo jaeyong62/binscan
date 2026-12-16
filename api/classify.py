@@ -102,10 +102,42 @@ ITEM_NAME_EN = {
     "과일망": "Fruit net",
 }
 
-AMBIG_KO = "비슷한 품목이 있어 판정이 갈릴 수 있습니다 — 재질 표시를 확인해 주세요"
-AMBIG_EN = "Similar items exist, so the verdict may vary — check the material label"
-SOILED_GENERAL_KO = "오염이 심하면 재활용 대신 종량제로 배출해야 할 수 있습니다"
-SOILED_GENERAL_EN = "If heavily soiled, it may need to go in the paid waste bag instead of recycling"
+AMBIG_KO = "비슷한 품목이 있어 재질 표시에 따라 배출 방법이 달라집니다 — 재질 표시를 확인해 주세요"
+AMBIG_EN = "Similar items exist, so disposal depends on the material label — check the material label"
+SOILED_GENERAL_KO = "오염이 심하면 재활용 대신 종량제로 배출해야 합니다."
+SOILED_GENERAL_EN = "If heavily soiled, throw it in a paid waste bag instead of recycling."
+
+# Universal (material-based) fallback for everyday items with no exact rule.
+UNIVERSAL_SOURCE_KO = "환경부 보편 분리배출 원칙 적용 (세부 품목 미등록)"
+UNIVERSAL_SOURCE_EN = "Universal Ministry of Environment separation principle applied (specific item not listed)"
+
+RECYCLABLE_MATERIALS = {
+    "pet", "페트", "pp", "pe", "ps", "eps", "플라스틱", "종이", "골판지", "종이팩", "액상",
+    "유리", "금속", "알루미늄", "철", "스틸", "비닐", "필름", "스티로폼", "발포수지",
+}
+SPECIAL_MATERIALS = {"배터리", "전자", "의약품"}
+NON_RECYCLABLE_MATERIALS = {
+    "복합재질", "고무", "부직포", "도자기", "세라믹", "기타", "가스", "액체", "기름", "음식물", "나무", "목재", "가죽",
+}
+# (Korean cues, English cues, material label) — text clues when no material candidate is given.
+TEXT_MATERIAL_CUES: list[tuple[tuple[str, ...], tuple[str, ...], str]] = [
+    (("종이팩", "멸균팩", "우유팩", "종이용기"), ("carton", "tetra pak"), "종이팩"),
+    (("스티로폼", "스치로폼", "폼박스"), ("styrofoam",), "스티로폼"),
+    (("골판지",), ("cardboard",), "골판지"),
+    (("페트",), ("pet",), "PET"),
+    (("플라스틱",), ("plastic",), "플라스틱"),
+    (("비닐",), ("vinyl", "film"), "비닐"),
+    (("종이",), ("paper",), "종이"),
+    (("유리",), ("glass",), "유리"),
+    (("알루미늄", "금속", "스틸", "철제"), ("aluminum", "aluminium", "metal", "steel"), "금속"),
+    (("복합",), ("composite", "mixed material"), "복합재질"),
+    (("고무",), ("rubber",), "고무"),
+    (("도자기", "세라믹"), ("ceramic",), "도자기"),
+    (("부직포",), ("nonwoven", "non-woven"), "부직포"),
+    (("나무", "목재"), ("wood", "wooden"), "나무"),
+]
+SMALL_ITEM_CUES_KO = ("일회용", "소형", "장난감", "문구", "완구", "잡화")
+SMALL_ITEM_CUES_EN = ("disposable", "small", "toy", "stationery", "sundries")
 
 PROMPT = """너는 한국의 분리배출 판정기다. 사진 속 물건들을 최대 5개까지 각각 찾아 아래 JSON 배열만 출력한다.
 설명·인사말·마크다운 없이 JSON 배열만 쓴다.
@@ -170,29 +202,56 @@ def materials_en(materials: list[str]) -> list[str]:
     return [MATERIAL_EN.get(m, m) for m in materials if m]
 
 
+def _norm_en(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", (s or "").lower())).strip()
+
+
+def _en_keyword_hit(keyword: str, text_norm_en: str) -> bool:
+    """Whole-word English keyword match (plurals allowed); avoids 'can' matching 'candle'."""
+    k = _norm_en(keyword)
+    if not k or not text_norm_en:
+        return False
+    body = re.escape(k).replace(r"\ ", r"\s+")
+    patterns = [rf"(?<![a-z0-9]){body}(?:s|es)?(?![a-z0-9])"]
+    if k.endswith("y"):
+        patterns.append(rf"(?<![a-z0-9]){re.escape(k[:-1]).replace(r'\ ', r'\s+')}ies(?![a-z0-9])")
+    return any(re.search(p, text_norm_en) for p in patterns)
+
+
 def score_rules(item_name: str, materials: list[str], rules: dict) -> list[tuple[float, dict]]:
     """Score every rule against the item name / material candidates, best first.
 
-    English keywords (`items_en`) are also considered when the item name has no Hangul,
-    so typed English names like "clear PET bottle" match the same rules.
+    - Korean keywords match as substrings of the normalised item name.
+    - English keywords (`items_en`) are considered when the item name has no Hangul and
+      match on whole-word boundaries, so "clear PET bottle" matches the PET rules while
+      "candle" does not match the word "can".
+    - An exact keyword hit (item == keyword) gets a bonus over a partial substring hit.
     """
     item = _norm(item_name)
+    item_en = _norm_en(item_name)
     mats = [_norm(m) for m in materials if m]
     use_en = not has_hangul(item_name)
     scored: list[tuple[float, dict]] = []
     for rule in rules.get("rules", []):
         score = 0.0
-        keywords = list(rule.get("items", []))
-        if use_en:
-            keywords += list(rule.get("items_en", []) or [])
+        ko_keywords = list(rule.get("items", []))
+        en_keywords = list(rule.get("items_en", []) or []) if use_en else []
         seen: set[str] = set()
-        for keyword in keywords:
+        for keyword in ko_keywords:
             k = _norm(keyword)
             if not k or k in seen:
                 continue
             seen.add(k)
             if k in item:
-                score += 3.0 + len(k) * 0.1
+                score += 3.0 + len(k) * 0.1 + (1.0 if item == k else 0.0)
+        seen_en: set[str] = set()
+        for keyword in en_keywords:
+            ke = _norm_en(keyword)
+            if not ke or ke in seen_en:
+                continue
+            seen_en.add(ke)
+            if _en_keyword_hit(keyword, item_en):
+                score += 3.0 + len(ke) * 0.1 + (1.0 if item_en == ke else 0.0)
         for material in rule.get("materials", []):
             m = _norm(material)
             if m and any(m in cand or cand in m for cand in mats if cand):
@@ -216,6 +275,178 @@ def match_rule(item_name: str, materials: list[str], rules: dict) -> tuple[dict 
             ambiguous = True
         break
     return best, ambiguous
+
+
+def _family_of_material(material: str) -> str | None:
+    n = _norm(material)
+    if not n:
+        return None
+    if n in SPECIAL_MATERIALS:
+        return "special"
+    if n in NON_RECYCLABLE_MATERIALS:
+        return "bag"
+    if n in RECYCLABLE_MATERIALS:
+        return "recycle"
+    if any(k in n for k in SPECIAL_MATERIALS):
+        return "special"
+    if any(k in n for k in NON_RECYCLABLE_MATERIALS):
+        return "bag"
+    if any(k in n or n in k for k in RECYCLABLE_MATERIALS):
+        return "recycle"
+    return None
+
+
+def _cue_hit(text: str, ko_cues: tuple[str, ...] = (), en_cues: tuple[str, ...] = ()) -> bool:
+    norm = _norm(text)
+    low = (text or "").lower()
+    for cue in ko_cues:
+        if _norm(cue) in norm:
+            return True
+    for cue in en_cues:
+        c = cue.lower().strip()
+        if c and re.search(r"(?<![a-z])" + re.escape(c) + r"(?![a-z])", low):
+            return True
+    return False
+
+
+def material_fallback_kind(name: str, materials: list[str]) -> tuple[str | None, str]:
+    """Pick a universal disposal family for an item with no exact rule.
+
+    Returns (kind, material_label) where kind is 'recycle' | 'bag' | 'special', or
+    (None, '') when there is no usable material or nature clue at all.
+    """
+    found: list[tuple[str, str]] = []
+    for m in materials:
+        fam = _family_of_material(m)
+        if fam:
+            found.append((fam, m))
+    if found:
+        # Conservative order: dedicated bin, then mixed/non-recyclable, then single-material recycle.
+        for fam in ("special", "bag", "recycle"):
+            for f, m in found:
+                if f == fam:
+                    return f, m
+    if _cue_hit(name, SMALL_ITEM_CUES_KO, SMALL_ITEM_CUES_EN):
+        return "bag", ""
+    for ko_cues, en_cues, material in TEXT_MATERIAL_CUES:
+        if _cue_hit(name, ko_cues, en_cues):
+            fam = _family_of_material(material)
+            if fam:
+                return fam, material
+    return None, ""
+
+
+def _universal_verdict(
+    name: str,
+    name_en: str,
+    materials: list[str],
+    confidence: float,
+    reason: str,
+    visible_text: str,
+    soiled: bool,
+    region: str,
+    rules: dict,
+    kind: str,
+    mat_label: str,
+) -> dict:
+    """Material-based verdict following the Ministry of Environment's universal principle."""
+    if not name_en:
+        name_en = ITEM_NAME_EN.get(name, name)
+    if kind == "recycle" and not soiled:
+        category = "재활용"
+        rule_id = "universal-recycle"
+        steps = [
+            "내용물을 비우고 물로 한 번 헹구거나 이물질을 털어낸다",
+            "라벨·뚜껑·테이프 등 다른 재질을 떼어내고 같은 재질끼리 모은다",
+            "재질 표시를 확인해 관할 구청의 수거 요일·방법(전용 수거함 여부)대로 배출한다",
+        ]
+        steps_en = [
+            "Empty the contents and rinse once with water or shake off debris",
+            "Remove labels, caps and tape, then group it with the same material",
+            "Check the material label and follow your district's collection day and method (including dedicated bins)",
+        ]
+        cautions = [
+            "재질이 섞였거나 오염이 심하면 종량제 봉투로 배출해야 합니다.",
+            "라벨·뚜껑 등 다른 재질은 떼어내 따로 배출해야 합니다.",
+        ]
+        cautions_en = [
+            "If materials are mixed or heavily soiled, throw it in a paid waste bag.",
+            "Remove labels, caps and other materials and dispose of them separately.",
+        ]
+    elif kind == "recycle" and soiled:
+        category = "종량제"
+        rule_id = "universal-recycle-soiled"
+        steps = [
+            "오염이 심한 상태로는 재활용할 수 없습니다",
+            "물기와 음식물을 최대한 제거한 뒤 종량제 봉투에 담아 배출합니다",
+            "깨끗이 헹구거나 이물질을 떼어내면 재활용으로 배출합니다",
+        ]
+        steps_en = [
+            "Heavily soiled items cannot be recycled",
+            "Remove as much moisture and food residue as possible, then put it in the paid waste bag",
+            "If you can rinse it clean or remove the residue, dispose of it as recyclable",
+        ]
+        cautions = [SOILED_GENERAL_KO]
+        cautions_en = [SOILED_GENERAL_EN]
+    elif kind == "special":
+        category = "전용 수거함"
+        rule_id = "universal-special"
+        steps = [
+            "일반 재활용·종량제가 아니라 전용 수거함으로 배출합니다",
+            "동네 마트·주민센터·약국 등 가까운 전용 수거함에 넣는다",
+            "수거처를 찾기 어려우면 관할 구청 안내를 확인해 주세요",
+        ]
+        steps_en = [
+            "Dispose of it in a dedicated collection bin, not in recycling or the paid waste bag",
+            "Use a nearby dedicated bin (mart, community centre, pharmacy, etc.)",
+            "If you cannot find a collection point, check your local district office's guidance",
+        ]
+        cautions = ["일반 쓰레기 봉투에 섞어 버리지 마세요."]
+        cautions_en = ["Do not mix it into the regular waste bag."]
+    else:
+        category = "종량제"
+        rule_id = "universal-bag"
+        steps = [
+            "재질을 분리하기 어렵거나 재활용되지 않는 품목입니다",
+            "종량제 봉투(지자체 규격)에 담아 배출합니다",
+            "전용 수거함이나 무상 수거 대상이면 관할 구청 안내를 확인해 주세요",
+        ]
+        steps_en = [
+            "The material is hard to separate or is not recyclable",
+            "Put it in the paid waste bag (local size)",
+            "If it has a dedicated bin or free pickup, check your district office's guidance",
+        ]
+        cautions = ["날카로운 부분은 신문지 등으로 감싸서 배출해야 합니다."]
+        cautions_en = ["Wrap sharp parts in newspaper before disposing."]
+
+    local_variation = True
+    if _region_cfg(rules, region) is None:
+        cautions.append(f"'{region}' 기준 수거 방법은 지자체 안내를 확인해 주세요")
+        cautions_en.append(
+            f"Collection methods for '{region_en(region)}' differ — check your local district office's guidance"
+        )
+    return {
+        "item_name": name,
+        "item_name_en": name_en or name,
+        "materials": materials,
+        "materials_en": materials_en(materials),
+        "confidence": confidence,
+        "reason": reason,
+        "visible_text": visible_text,
+        "category": category,
+        "category_en": category_en(category),
+        "steps": steps,
+        "steps_en": steps_en,
+        "cautions": cautions,
+        "cautions_en": cautions_en,
+        "local_variation": local_variation,
+        "source": UNIVERSAL_SOURCE_KO,
+        "source_en": UNIVERSAL_SOURCE_EN,
+        "rule_id": rule_id,
+        "soiled": bool(soiled),
+        "region": region,
+        "region_en": region_en(region),
+    }
 
 
 def _extract_json(text: str):
@@ -439,13 +670,11 @@ def _unknown_verdict(
         display = name_en or name
         steps = [
             f"'{name}'에 대한 배출 기준을 규칙 데이터에서 찾지 못했습니다",
-            "재질 표시(PP·PET·종이 등)를 확인해 주세요",
-            "확인되지 않은 정보는 알려 드리지 않습니다 — 관할 구청 안내를 확인하세요",
+            "재질 표시(PP·PET·종이 등)가 있으면 품목명과 함께 직접 입력해 주세요",
         ]
         steps_en = [
             f"No disposal rule was found for '{display}' in the rule data",
-            "Check the material label (PP, PET, paper, etc.)",
-            "We do not give unverified information — please check your local district office's guide",
+            "If there is a material label (PP, PET, paper, etc.), type the item name together with the material",
         ]
     cautions: list[str] = []
     cautions_en: list[str] = []
@@ -497,13 +726,18 @@ def judge_item(
 
     rule, ambiguous = match_rule(name, materials, rules)
     if not rule:
+        kind, mat_label = material_fallback_kind(name, materials)
+        if kind:
+            return _universal_verdict(
+                name, name_en, materials, confidence, reason, visible_text, soiled, region, rules, kind, mat_label
+            )
         return _unknown_verdict(name, name_en, materials, confidence, reason, visible_text, soiled, region, rules, "unknown")
 
     override = None
     if region_cfg:
         override = (region_cfg.get("overrides") or {}).get(rule["id"])
     effective = _apply_override(rule, override)
-    resolved_name_en = name_en or effective.get("title_en") or name
+    resolved_name_en = name_en or ITEM_NAME_EN.get(name) or effective.get("title_en") or name
 
     if soiled and "soiled" in rule:
         category = rule["soiled"]["category"]
@@ -531,7 +765,7 @@ def judge_item(
     if not supported:
         cautions.append(f"'{region}' 기준 수거 방법은 지자체 안내를 확인해 주세요")
         cautions_en.append(
-            f"Collection methods for '{region_en(region)}' may differ — check your local district office's guidance"
+            f"Collection methods for '{region_en(region)}' differ — check your local district office's guidance"
         )
         local_variation = True
 

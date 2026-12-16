@@ -115,8 +115,34 @@ def structure_checks() -> tuple[list[dict], bool]:
     ids = [it.get("rule_id") for it in sample.get("items", [])]
     add(
         "다중 품목 입력(쉼표 3품목 → 3판정)",
-        sample.get("count") == 3 and ids == ["pet-clear", "cup-noodle", None],
+        sample.get("count") == 3 and ids == ["pet-clear", "cup-noodle", "small-disposable"],
         f"{ids}",
+    )
+    syn = {"페트병": ("pet-clear", "재활용"), "생수병": ("pet-clear", "재활용"), "음료수병": ("pet-clear", "재활용"),
+           "플라스틱 병": ("pet-clear", "재활용"), "캔": ("can-metal", "재활용"), "택배상자": ("paper-box", "재활용"),
+           "종이상자": ("paper-box", "재활용"), "비닐봉투": ("vinyl", "재활용"), "나무젓가락": ("small-disposable", "종량제"),
+           "고무장갑": ("small-disposable", "종량제"), "칫솔": ("toothbrush", "종량제")}
+    syn_gaps = []
+    for word, (rid, cat) in syn.items():
+        out = core.classify({"item_name": word})
+        if out.get("rule_id") != rid or out.get("category") != cat:
+            syn_gaps.append(f"{word}→{out.get('rule_id')}/{out.get('category')}")
+    add("일상 동의어 11종 규칙 매칭(페트병 포함)", not syn_gaps, ", ".join(syn_gaps)[:160] or f"{len(syn)}/{len(syn)}")
+    u_pet = core.classify({"item_name": "페트병"})
+    add(
+        "페트병 → 투명 페트병 단계·출처",
+        u_pet.get("category") == "재활용" and "라벨" in " ".join(u_pet.get("steps", [])) and bool(u_pet.get("steps_en")),
+        " / ".join(u_pet.get("steps", []))[:60],
+    )
+    u_pp = core.classify({"item_name": "푸른 덮개", "materials": ["PP"]})
+    u_mix = core.classify({"item_name": "정체불명 조각", "materials": ["복합재질"]})
+    add(
+        "미등록 품목 보편 기준(재질 후보 PP→재활용, 복합재질→종량제)",
+        u_pp.get("category") == "재활용" and u_pp.get("rule_id") == "universal-recycle"
+        and "환경부 보편 분리배출 원칙" in u_pp.get("source", "") and "Universal Ministry" in u_pp.get("source_en", "")
+        and u_mix.get("category") == "종량제" and u_mix.get("rule_id") == "universal-bag"
+        and bool(u_pp.get("steps_en")) and bool(u_mix.get("steps_en")),
+        f"{u_pp.get('rule_id')} / {u_mix.get('rule_id')}",
     )
     soiled = core.classify({"item_name": "컵라면 용기, 배달 용기", "soiled": True, "region": region_default})
     add(
@@ -176,7 +202,7 @@ def structure_checks() -> tuple[list[dict], bool]:
                 gaps.append(f"{r['id']}.soiled.steps_en")
             if len(s.get("cautions_en", [])) != len(s.get("cautions", [])):
                 gaps.append(f"{r['id']}.soiled.cautions_en")
-    add("26개 규칙 한영 필드 완전성", not gaps, ", ".join(gaps)[:160] or f"{len(rules['rules'])}/{len(rules['rules'])}")
+    add(f"{len(rules['rules'])}개 규칙 한영 필드 완전성", not gaps, ", ".join(gaps)[:160] or f"{len(rules['rules'])}/{len(rules['rules'])}")
 
     verdict_gaps: list[str] = []
     for it in items:

@@ -1,0 +1,161 @@
+# BinScan — "Three Seconds Before You Throw" (버리기 전 3초)
+
+> One photo tells you whether it's recyclable — judged by *your* district's rules, with the reason shown.
+
+**Track:** Theme — Rethinking Waste · **Arbiter Hacks V1** · deadline 2026-12-21 14:00 KST
+**Repository:** https://github.com/jaeyong62/binscan · Korean version: [README.ko.md](README.ko.md)
+
+---
+
+## The problem
+
+Recycling in Korea is not one rule but a stack of them: material, contamination, and the
+municipal ordinance of the district you live in. A single greasy container contaminates the
+whole bag it travels in, so a sorting facility rejects the lot and it ends up in landfill or
+incineration. People give up on figuring it out and put the item in the paid-waste bag —
+the safe, expensive, wasteful answer.
+
+Search does not fix this. Search returns the national guideline, or a blog post from another
+district, and never asks the one question that changes the answer: *is it dirty?*
+
+## What it does
+
+1. **Photo in, verdict out.** Take a photo (or type the item name) and get a verdict in one card.
+2. **Material candidates** with a confidence figure — because the label is often unreadable.
+3. **District-specific steps** ("서울특별시" by default), with other districts explicitly
+   marked *check your local office* instead of guessing.
+4. **Contamination branch.** Switch "rinsing is a hassle" and, for containers that carry a
+   soiled path, the verdict changes from *recycle* to *paid-waste bag* with the reason.
+5. **The reason is shown.** Every verdict names the rule id and the guideline it came from.
+6. **"My confusing items TOP 3".** Local-only statistics so a person stops repeating the same mistake.
+7. **Says "I don't know".** Unknown items and low-confidence photos return *needs checking* with
+   next steps — the app never invents a disposal method.
+
+## Design in one line
+
+> The model answers **what is this**. The rule file answers **how to throw it away**.
+
+`api/classify.py` asks Gemini for `item_name` + `materials` + `confidence` only. It then matches
+that against `data/disposal_rules.json` (26 rules, each with steps, cautions, source and an
+optional soiled path) in plain Python. If nothing matches above a threshold, the answer is
+*needs checking*. A photo cannot talk the app into a regulation.
+
+## Run it
+
+Requires Python 3.10+. No packages to install — standard library only.
+
+```bash
+cd projects/arbiter-hacks
+python3 dev_server.py            # http://localhost:8787
+```
+
+- **No API key needed** for the "type the item name" box, the rule engine, and the eval harness.
+- For photo recognition, copy `.env.example` to `.env` and set `GEMINI_API_KEY`
+  ([Google AI Studio](https://aistudio.google.com/apikey), free tier, no card).
+  `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite` (`gemini-2.5-flash` returned 404 for a new
+  key on 2026-12-16 — "no longer available to new users"; `gemini-3.5-flash` also works).
+- Without a key, photo upload returns a clearly labelled **demo** verdict (`mode: "demo"`) so the
+  screen and the demo rehearsal still work. Nothing pretends to be a real recognition.
+
+### API
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/meta` | rule count, source, update date, per-category counts, whether a key is configured |
+| `POST` | `/api/classify` | `{item_name}` **or** `{image_base64, mime}`, plus `region`, `soiled` → verdict |
+| `GET` | `/api/classify` | same payload as `/api/meta` (Vercel single-function convenience) |
+
+Response (trimmed):
+
+```json
+{
+  "mode": "manual",
+  "item_name": "컵라면 용기",
+  "category": "종량제",
+  "rule_id": "cup-noodle-soiled",
+  "steps": ["헹구기 어렵다면 종량제 봉투에 담아 배출한다"],
+  "cautions": ["기름기가 남으면 재활용되지 않는다"],
+  "source": "환경부 분리배출 가이드 · 플라스틱류",
+  "local_variation": true,
+  "region": "서울특별시",
+  "rules_updated": "2026-12-16"
+}
+```
+
+`mode` is one of `live` (photo + key), `manual` (typed item), `demo` (photo, no key), `error`.
+
+## Test and measure
+
+```bash
+python3 tests/smoke.py      # 23 checks, no key, includes a real HTTP round trip
+python3 eval/run_eval.py    # rule-engine accuracy over the 20-item eval set
+```
+
+Measured on 2026-12-16 (see [docs/eval-results.md](docs/eval-results.md)):
+
+| Metric | Result |
+|---|---|
+| Category match, item name given (n=20) | **20/20 (100%)** |
+| Exact rule match, item name given (n=20) | **20/20 (100%)** |
+| Contamination branch (`-soiled` rule) | **2/2** |
+| Unknown item → *needs checking* (no invented rule) | pass |
+| Smoke test | 23/23 |
+
+The 100% is the **rule engine's** accuracy with the correct item name — it separates rule errors
+from vision errors and is reproducible without an API key. Photo recognition accuracy is *not*
+measured: `python3 eval/run_eval.py --photos photos/` runs the same 20 items from `01.jpg … 20.jpg`
+and needs real photos plus a key.
+
+### Live API check (2026-12-16, real photos, not an accuracy measurement)
+
+| Photo | Model said | Verdict | Expected |
+|---|---|---|---|
+| XPS insulation board | 아이소핑크 단열재 | 확인 필요 (`insulation-foam`) | not household recycling ✔ |
+| Baseball cap | 모자 | 종량제 (`hat`) | paid bag ✔ |
+| Black sweatpants | 검은색 바지 | 재활용 (`clothes`) | textile recycling ✔ |
+
+Latency 1.2–6 s per verdict on the free tier. The first two rows were *added as rules* after this
+test exposed the gap (clothing subitems and construction foam were not in the rule file) — the
+free tier also rate-limits bursts (HTTP 429), so `api/classify.py` retries twice and reports
+"무료 한도 초과" instead of failing silently.
+
+## Repository layout
+
+```
+index.html                 single-page app (no build step)
+assets/app.js, style.css   UI: camera, typed lookup, verdict card, local stats
+api/classify.py            serverless function: vision + rule engine + HTTP handler
+data/disposal_rules.json   26 rules — steps, cautions, soiled path, source, update date
+dev_server.py              static files + /api/* for local runs
+eval/test_items.csv        20-item test set (item, material, expected category/rule)
+eval/run_eval.py           keyless (typed) and photo modes, writes results-*.csv
+tests/smoke.py             23 keyless checks incl. HTTP
+docs/                      architecture, eval results, Devpost writeup, video script
+```
+
+## Deploy
+
+Vercel: import the repo, set `GEMINI_API_KEY` in Project → Settings → Environment Variables,
+deploy. `index.html` is served statically and `api/classify.py` becomes one function
+(`vercel.json` sets a 30s max duration). Nothing else is required.
+
+## Honest limitations
+
+- **One district, one date.** Rules are summarised from the Ministry of Environment guideline and
+  Seoul practice, dated 2026-12-16. Collection days and container locations are not modelled;
+  other districts are answered with "check your local office".
+- **Small test set.** n=20 items, one photo per item, measured by me — a self-assessment, not a
+  user study. It is reported as such.
+- **Vision is the weak layer.** Plastic film vs. coated paper, and transparent vs. coloured PET,
+  are where recognition slips. The app's answer to that is material candidates + the typed fallback,
+  not a confident wrong answer.
+- **Not medical/legal advice**, and no personal data is stored server-side; the TOP-3 statistics
+  never leave the device.
+
+## Next
+
+- Collect the ordinances of Seoul's 25 districts, then other metros — the rule file is the only thing
+  that has to change.
+- Collection-day and drop-off-point map (this is the GenHacks extension, a separate submission).
+- Multiple objects in one photo, one verdict each.
+- Korean/English labels so the same engine serves foreign residents.

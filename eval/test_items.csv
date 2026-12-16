@@ -1,0 +1,21 @@
+no,item,photo_hint,material,expected_category,expected_rule_id
+1,투명 페트병,라벨 붙은 생수병,PET,재활용,pet-clear
+2,색깔 페트병,콜라 페트병,PET,재활용,pet-colored
+3,반찬통,PP 표시 반찬통,PP,재활용,plastic-container
+4,과자 봉지,비닐 과자 봉지,PE,재활용,vinyl
+5,택배 스티로폼,운송장 붙은 완충재,EPS,재활용,styrofoam
+6,택배 상자,테이프 붙은 골판지,종이,재활용,paper-box
+7,우유팩,200ml 종이팩,종이팩,재활용,paper-carton
+8,신문지,묶인 신문지,종이,재활용,paper-print
+9,소주병,빈 소주병,유리,재활용,glass-bottle
+10,깨진 음료수병,깨진 유리 조각,유리,종량제,glass-broken
+11,음료캔,빈 알루미늄 캔,알루미늄,재활용,can-metal
+12,부탄가스,내용물 없는 부탄가스,금속,확인 필요,can-steel
+13,건전지,AA 건전지 2개,배터리,전용 수거함,battery
+14,형광등,깨지지 않은 형광등,유리,전용 수거함,fluorescent
+15,이어폰,고장난 유선 이어폰,전자,전용 수거함,small-electronics
+16,컵라면 용기,국물 남은 컵라면 용기,PP,종량제,cup-noodle-soiled
+17,치킨 박스,기름 묻은 종이 박스,종이,종량제,delivery-container-soiled
+18,칫솔,다 쓴 칫솔,복합재질,종량제,toothbrush
+19,마스크,일회용 마스크,부직포,종량제,mask
+20,폐의약품,유효기간 지난 알약,의약품,전용 수거함,medicine

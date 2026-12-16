@@ -58,6 +58,10 @@ const I18N = {
     regionInfoTitle: "이 지역의 분리배출 차이",
     regionSourcesTitle: "공식 출처",
     regionUpdated: "확인 기준일",
+    regionApplied: (name) => `📍 ${name} 규칙 적용`,
+    regionUnsupported: (name) => `📍 ${name} · 지역별 규칙 없음`,
+    viewDetails: "자세한 설명 보기",
+    hideDetails: "접기",
     shootText: "사진 찍기 / 고르기",
     previewAlt: "선택한 사진 미리보기",
     contentsLabel: "내용물 상태",
@@ -111,6 +115,10 @@ const I18N = {
     regionInfoTitle: "Local disposal differences",
     regionSourcesTitle: "Official sources",
     regionUpdated: "Checked",
+    regionApplied: (name) => `📍 ${name} rules applied`,
+    regionUnsupported: (name) => `📍 ${name} · no local rules`,
+    viewDetails: "View details",
+    hideDetails: "Hide details",
     shootText: "Take / choose a photo",
     previewAlt: "Selected photo preview",
     contentsLabel: "Contents condition",
@@ -151,6 +159,8 @@ let metaData = null;
 let metaFailed = false;
 let lastData = null;
 let itemSoiled = [];
+let itemDetailsOpen = [];
+let regionInfoOpen = false;
 let statsData = {};
 
 function t(key) {
@@ -279,15 +289,44 @@ function renderRegionInfo() {
   }
   regionInfoEl.hidden = false;
 
+  // 접힌 상태: 한 줄 요약(지역명 + 규칙 적용) + "자세한 설명 보기" 토글
+  const regionName = lang === "ko" ? info.name : (info.name_en || info.name);
+  const headLine = info.supported ? t("regionApplied")(regionName) : t("regionUnsupported")(regionName);
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "region-toggle" + (regionInfoOpen ? " open" : "");
+  toggle.setAttribute("aria-expanded", regionInfoOpen ? "true" : "false");
+  toggle.setAttribute("aria-controls", "regionInfoBody");
+  const toggleText = document.createElement("span");
+  toggleText.className = "region-toggle-text";
+  toggleText.textContent = `${headLine} · ${t(regionInfoOpen ? "hideDetails" : "viewDetails")}`;
+  toggle.appendChild(toggleText);
+  const caret = document.createElement("span");
+  caret.className = "region-toggle-caret";
+  caret.setAttribute("aria-hidden", "true");
+  caret.textContent = "▾";
+  toggle.appendChild(caret);
+  toggle.addEventListener("click", () => {
+    regionInfoOpen = !regionInfoOpen;
+    renderRegionInfo();
+  });
+  regionInfoEl.appendChild(toggle);
+
+  const bodyEl = document.createElement("div");
+  bodyEl.id = "regionInfoBody";
+  bodyEl.className = "region-info-body";
+  bodyEl.hidden = !regionInfoOpen;
+  regionInfoEl.appendChild(bodyEl);
+
   const title = document.createElement("h4");
   title.className = "region-info-title";
   title.textContent = t("regionInfoTitle");
-  regionInfoEl.appendChild(title);
+  bodyEl.appendChild(title);
 
   const summary = document.createElement("p");
   summary.className = "region-summary";
   summary.textContent = lang === "ko" ? info.summary : (info.summary_en || info.summary);
-  regionInfoEl.appendChild(summary);
+  bodyEl.appendChild(summary);
 
   const notes = (lang === "ko" ? info.notes : (info.notes_en || info.notes)) || [];
   if (notes.length) {
@@ -298,7 +337,7 @@ function renderRegionInfo() {
       li.textContent = n;
       ul.appendChild(li);
     });
-    regionInfoEl.appendChild(ul);
+    bodyEl.appendChild(ul);
   }
 
   const sources = (info.sources || []).filter((s) => s && s.url);
@@ -306,7 +345,7 @@ function renderRegionInfo() {
     const st = document.createElement("p");
     st.className = "region-sources-title";
     st.textContent = t("regionSourcesTitle");
-    regionInfoEl.appendChild(st);
+    bodyEl.appendChild(st);
     const ul = document.createElement("ul");
     ul.className = "region-sources";
     sources.forEach((s) => {
@@ -325,14 +364,14 @@ function renderRegionInfo() {
       }
       ul.appendChild(li);
     });
-    regionInfoEl.appendChild(ul);
+    bodyEl.appendChild(ul);
   }
 
   if (info.supported && info.updated) {
     const upd = document.createElement("p");
     upd.className = "region-updated";
     upd.textContent = `${t("regionUpdated")} ${info.updated}`;
-    regionInfoEl.appendChild(upd);
+    bodyEl.appendChild(upd);
   }
 }
 
@@ -356,15 +395,13 @@ function buildItemCard(item, index) {
   head.appendChild(h2);
   card.appendChild(head);
 
-  const mats = (item.materials || []).filter(Boolean);
-  const pMats = document.createElement("p");
-  pMats.className = "materials";
-  if (mats.length) {
-    const shown = lang === "ko" ? mats : mats.map((m) => MATERIAL_EN[m] || m);
-    const conf = item.confidence ? ` (${t("confidence")} ${Math.round(item.confidence * 100)}%)` : "";
-    pMats.textContent = `${t("materialsLabel")}: ${shown.join(" · ")}${conf}`;
-  }
-  card.appendChild(pMats);
+  const steps = lang === "ko" ? (st.steps || []) : ((st.steps_en && st.steps_en.length) ? st.steps_en : (st.steps || []));
+
+  // 기본 화면: 1줄 요약(첫 단계)만 보여 주고, 긴 단계·주의·출처는 "자세한 설명 보기" 안에 둔다.
+  const summary = document.createElement("p");
+  summary.className = "item-summary";
+  summary.textContent = steps[0] || "";
+  card.appendChild(summary);
 
   const soilLabel = document.createElement("label");
   soilLabel.className = "item-soil" + (itemSoiled[index] ? " on" : "");
@@ -381,15 +418,46 @@ function buildItemCard(item, index) {
   soilLabel.appendChild(soilText);
   card.appendChild(soilLabel);
 
+  const open = !!itemDetailsOpen[index];
+  const detailsToggle = document.createElement("button");
+  detailsToggle.type = "button";
+  detailsToggle.className = "details-toggle" + (open ? " open" : "");
+  detailsToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  detailsToggle.textContent = t(open ? "hideDetails" : "viewDetails");
+  card.appendChild(detailsToggle);
+
+  const details = document.createElement("div");
+  details.className = "item-details";
+  details.hidden = !open;
+  card.appendChild(details);
+
+  detailsToggle.addEventListener("click", () => {
+    itemDetailsOpen[index] = !itemDetailsOpen[index];
+    const nowOpen = itemDetailsOpen[index];
+    details.hidden = !nowOpen;
+    detailsToggle.setAttribute("aria-expanded", nowOpen ? "true" : "false");
+    detailsToggle.textContent = t(nowOpen ? "hideDetails" : "viewDetails");
+    detailsToggle.classList.toggle("open", nowOpen);
+  });
+
+  const mats = (item.materials || []).filter(Boolean);
+  if (mats.length) {
+    const pMats = document.createElement("p");
+    pMats.className = "materials";
+    const shown = lang === "ko" ? mats : mats.map((m) => MATERIAL_EN[m] || m);
+    const conf = item.confidence ? ` (${t("confidence")} ${Math.round(item.confidence * 100)}%)` : "";
+    pMats.textContent = `${t("materialsLabel")}: ${shown.join(" · ")}${conf}`;
+    details.appendChild(pMats);
+  }
+
   const ol = document.createElement("ol");
   ol.className = "steps";
-  const steps = lang === "ko" ? (st.steps || []) : ((st.steps_en && st.steps_en.length) ? st.steps_en : (st.steps || []));
   steps.forEach((s) => {
     const li = document.createElement("li");
     li.textContent = s;
     ol.appendChild(li);
   });
-  card.appendChild(ol);
+  details.appendChild(ol);
 
   const cautions = lang === "ko" ? (st.cautions || []) : (st.cautions_en || []);
   if (cautions.length) {
@@ -400,7 +468,7 @@ function buildItemCard(item, index) {
       li.textContent = c;
       ul.appendChild(li);
     });
-    card.appendChild(ul);
+    details.appendChild(ul);
   }
 
   const pSrc = document.createElement("p");
@@ -413,7 +481,7 @@ function buildItemCard(item, index) {
   if (lastData.rules_updated) notes.push(`${t("guidelinesPrefix")} ${lastData.rules_updated}`);
   const srcText = lang === "ko" ? st.source : (st.source_en || st.source);
   pSrc.textContent = [srcText, ...notes].filter(Boolean).join(" · ");
-  card.appendChild(pSrc);
+  details.appendChild(pSrc);
 
   return card;
 }
@@ -433,7 +501,9 @@ function renderItems() {
 function renderResults(data, opts = {}) {
   lastData = data;
   const items = (data.items && data.items.length) ? data.items : [data];
+  const prevOpen = itemDetailsOpen;
   itemSoiled = items.map((it) => !!it.soiled);
+  itemDetailsOpen = items.map((_, i) => (opts.keepDetails ? !!prevOpen[i] : false));
   renderItems();
   if (opts.scroll !== false) {
     resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -524,7 +594,7 @@ async function rejudgeForRegion() {
     });
     const data = await res.json();
     if (!res.ok || data.error) throw new Error(errorText(data, t("judgeFailed")));
-    renderResults(data, { scroll: false });
+    renderResults(data, { scroll: false, keepDetails: true });
     setStatus("");
   } catch (err) {
     const msg = err && err.message === "Failed to fetch" ? t("networkError") : (err && err.message ? err.message : t("networkError"));
@@ -533,6 +603,7 @@ async function rejudgeForRegion() {
 }
 
 regionSelect.addEventListener("change", () => {
+  regionInfoOpen = false;
   renderRegionInfo();
   rejudgeForRegion();
 });

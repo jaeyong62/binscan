@@ -151,6 +151,12 @@ test exposed the gap (clothing subitems and construction foam were not in the ru
 free tier also rate-limits bursts (HTTP 429), so `api/classify.py` retries twice and reports
 "무료 한도 초과" instead of failing silently.
 
+v2 live check (2026-12-16): the deployed page returned 3 verdict cards for
+`투명 페트병, 컵라면 용기, 나무젓가락` in Daegu; the KO→EN toggle changed the cards and region panel
+with no network request; per-item contamination moved only the cup noodle card to Paid Waste Bag;
+changing the city to Busan re-judged the items through the keyless `{items:[…]}` path and kept the
+soiled state; a real baseball-cap photo returned HTTP 200 `mode: "live"` → `Paid Waste Bag` (`hat`).
+
 ## Repository layout
 
 ```

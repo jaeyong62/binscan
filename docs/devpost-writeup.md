@@ -162,6 +162,15 @@ checking* (construction foam is not household recycling), a baseball cap → *pa
 sweatpants → *textile recycling*. The first two rules did not exist before this test — the misses
 were fixed in the rule file, which is exactly the loop this app is built around.
 
+After the v2 deploy on 2026-12-16 we re-checked the live site: typing
+`투명 페트병, 컵라면 용기, 나무젓가락` with Daegu selected returned three cards (Clear PET bottle ·
+Recycle with Daegu's designated-day steps; Cup noodle container · Recycle; Wooden chopsticks ·
+Needs Check). The `EN` button switched every card and the region panel to English without a
+request; the per-card contamination toggle moved only the cup noodle card to Paid Waste Bag;
+switching the city to Busan re-ran the rule engine without a second vision call and kept that
+soiled state. A real photo of a black baseball cap sent to `/api/classify` returned HTTP 200,
+`mode: "live"` → 종량제 / Paid Waste Bag (`hat`).
+
 ## Built with
 
 `python`, `javascript`, `html`, `css`, `gemini`, `vercel`, `json`

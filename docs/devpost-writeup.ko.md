@@ -49,5 +49,5 @@
 ## 제출물
 - 공개 저장소: https://github.com/jaeyong62/binscan
 - 데모 영상(2:30~2:50): ⚠️
-- 배포 URL: ⚠️ (Vercel)
+- 배포 URL: https://binscan-jaeyong62.vercel.app (Vercel · Production · 공개 접속 가능)
 - 설명문: `docs/devpost-writeup.md` (영문, 폼 항목 순서)

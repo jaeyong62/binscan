@@ -4,6 +4,7 @@
 > 영문 제출용 README는 [README.md](README.md).
 
 - 저장소: https://github.com/jaeyong62/binscan
+- **라이브: https://binscan-jaeyong62.vercel.app** (Vercel, 환경변수 `GEMINI_API_KEY` 설정됨)
 - 대회: Arbiter Hacks V1 (Arbiter / Devpost) — https://arbiter-hacks-v1.devpost.com/
 - **제출 마감: 2026-12-21 14:00 KST**
 - 자격: 만 13세+ 학생만, 1~4인(솔로 가능), 참가비 없음
@@ -101,8 +102,8 @@ Vercel에 저장소를 연결하고 환경변수 `GEMINI_API_KEY`를 넣으면 `
 - **표본 n=20, 1인 자체 측정.** 사용자 테스트가 아니라 자체 측정임을 writeup에 그대로 밝힌다.
 - **비전이 약한 층.** 비닐/코팅 종이, 투명/유색 페트병에서 인식이 흔들린다. 그래서 재질 후보와
   직접 입력 경로를 둔다.
-- 아직 안 된 것: 데모 영상 촬영·업로드, Vercel 배포, GitHub 공개 저장소 업로드(계정 필요),
-  Devpost 참가·제출.
+- 아직 안 된 것: 데모 영상 촬영·업로드, Devpost 제출(참가 등록은 완료).
+  Vercel 배포와 GitHub 공개 저장소 업로드는 완료 — 라이브 https://binscan-jaeyong62.vercel.app
 
 ## 9. 다음
 

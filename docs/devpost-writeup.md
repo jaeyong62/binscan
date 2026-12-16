@@ -8,7 +8,7 @@
 **Track:** Theme — Rethinking Waste
 **Repo:** https://github.com/jaeyong62/binscan (public)
 **Demo video:** https://youtu.be/&lt;id&gt; ⚠️ (2:30–2:50)
-**Try it:** https://&lt;project&gt;.vercel.app ⚠️
+**Try it:** https://binscan-jaeyong62.vercel.app
 
 ## Inspiration
 

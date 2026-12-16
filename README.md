@@ -4,6 +4,7 @@
 
 **Track:** Theme — Rethinking Waste · **Arbiter Hacks V1** · deadline 2026-12-21 14:00 KST
 **Repository:** https://github.com/jaeyong62/binscan · Korean version: [README.ko.md](README.ko.md)
+**Live:** https://binscan-jaeyong62.vercel.app
 
 ---
 
@@ -135,9 +136,14 @@ docs/                      architecture, eval results, Devpost writeup, video sc
 
 ## Deploy
 
+Live: **https://binscan-jaeyong62.vercel.app** (Vercel, `GEMINI_API_KEY` set in Production and
+Preview; Vercel Authentication turned off so the page is publicly reachable).
+
 Vercel: import the repo, set `GEMINI_API_KEY` in Project → Settings → Environment Variables,
 deploy. `index.html` is served statically and `api/classify.py` becomes one function
-(`vercel.json` sets a 30s max duration). Nothing else is required.
+(`vercel.json` sets a 30s max duration). Nothing else is required. A new project starts with
+Deployment Protection on, which answers every request with a login redirect — turn it off under
+Settings → Deployment Protection for a public demo.
 
 ## Honest limitations
 

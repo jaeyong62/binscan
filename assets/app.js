@@ -38,6 +38,7 @@ const MATERIAL_EN = {
 const I18N = {
   ko: {
     docTitle: "이거, 어디에 버릴까요?",
+    brand: "어디버림",
     title: "이거, 어디에 버릴까요?",
     sub: "사진을 찍거나 품목을 검색해 보세요. 우리 동네 분리배출 방법을 알려드릴게요.",
     metaLoading: "규칙 데이터 불러오는 중…",
@@ -95,6 +96,7 @@ const I18N = {
   },
   en: {
     docTitle: "Where should I throw this?",
+    brand: "WhereToThrow",
     title: "Where should I throw this?",
     sub: "Take a photo or search an item. I'll show you how to recycle it in your neighborhood.",
     metaLoading: "Loading rule data…",

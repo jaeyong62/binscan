@@ -346,6 +346,10 @@ try:
         "index.html 새 부제 문구",
         "사진을 찍거나 품목을 검색해 보세요. 우리 동네 분리배출 방법을 알려드릴게요." in html,
     )
+    check(
+        "index.html 히어로 헤더 구성(브랜드·아이콘·라벨)",
+        all(s in html for s in ("class=\"hero\"", "class=\"brand-icon\"", "어디버림", "WHERE TO RECYCLE?", "hero-divider")),
+    )
     with urllib.request.urlopen(base + "/assets/app.js", timeout=5) as r:
         js = r.read().decode()
     check(
@@ -355,6 +359,8 @@ try:
             for s in (
                 "이거, 어디에 버릴까요?",
                 "Where should I throw this?",
+                "어디버림",
+                "WhereToThrow",
                 "사진을 찍거나 품목을 검색해 보세요. 우리 동네 분리배출 방법을 알려드릴게요.",
                 "Take a photo or search an item. I'll show you how to recycle it in your neighborhood.",
             )

@@ -64,7 +64,7 @@ python3 dev_server.py            # http://localhost:8787
 ## 5. 검증·측정 (2026-12-16)
 
 ```bash
-python3 tests/smoke.py      # 61개 검사 (키 없이, 실제 HTTP 왕복 포함)
+python3 tests/smoke.py      # 62개 검사 (키 없이, 실제 HTTP 왕복 포함)
 python3 eval/run_eval.py    # 20품목 규칙 엔진 정확도 + 구조 검사 10개
 ```
 
@@ -77,7 +77,7 @@ python3 eval/run_eval.py    # 20품목 규칙 엔진 정확도 + 구조 검사 1
 | 한영 필드 완전성(규칙 26개·판정 20개·오염 분기) | 통과 |
 | 지역 차이(7개 도시, 한·영) | 7/7 서로 다른 투명페트병 판정 확인 |
 | 모르는 품목 → "확인 필요" (지어내지 않음) | 통과 |
-| 스모크 테스트 | **61/61** |
+| 스모크 테스트 | **62/62** |
 
 실제 사진으로 라이브 호출도 확인했다(2026-12-16, 정확도 측정이 아닌 동작 확인):
 
@@ -105,7 +105,7 @@ data/disposal_rules.json   규칙 26개(한·영, items_en) + 7개 도시 안내
 dev_server.py              로컬 정적 서버 + /api/*
 eval/test_items.csv        20품목 테스트셋
 eval/run_eval.py           직접입력(키 불필요) / 사진(키 필요) 모드 + 구조 검사
-tests/smoke.py             키 없는 검사 61개
+tests/smoke.py             키 없는 검사 62개
 docs/                      아키텍처·평가 결과·지역 출처(region-sources.md)·Devpost 제출문·영상 콘티
 ```
 

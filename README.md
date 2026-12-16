@@ -116,7 +116,7 @@ without another request; changing the region re-runs `{items:[…]}` through the
 ## Test and measure
 
 ```bash
-python3 tests/smoke.py      # 61 checks, no key, includes a real HTTP round trip
+python3 tests/smoke.py      # 62 checks, no key, includes a real HTTP round trip
 python3 eval/run_eval.py    # 20-item rule accuracy + 10 structure checks (multi-item, ko/en, regions)
 ```
 
@@ -131,7 +131,7 @@ Measured on 2026-12-16 (see [docs/eval-results.md](docs/eval-results.md)):
 | Multi-item eval batches (18 clean items, comma-separated) | **18/18** |
 | Bilingual field completeness (26 rules, 20 verdicts, soiled branches) | present (checked) |
 | Region differences (7 cities, ko + en) | 7/7 distinct PET verdicts (checked) |
-| Smoke test | 61/61 |
+| Smoke test | 62/62 |
 
 The 100% is the **rule engine's** accuracy with the correct item name — it separates rule errors
 from vision errors and is reproducible without an API key. Photo recognition accuracy is *not*
@@ -162,7 +162,7 @@ data/disposal_rules.json   26 rules (ko/en + items_en) + 7 city guides with per-
 dev_server.py              static files + /api/* for local runs
 eval/test_items.csv        20-item test set (item, material, expected category/rule)
 eval/run_eval.py           keyless (typed) and photo modes + structure checks, writes results-*.csv
-tests/smoke.py             61 keyless checks incl. HTTP
+tests/smoke.py             62 keyless checks incl. HTTP
 docs/                      architecture, eval results, region sources, Devpost writeup, video script
 ```
 
@@ -185,7 +185,7 @@ Settings → Deployment Protection for a public demo.
   Cities and some districts inside them still have their own collection days and containers; any
   place not listed is answered with "check your local office".
 - **Small test set.** n=20 items, measured by me — a self-assessment, not a user study. Multi-item
-  batches and bilingual/region fields are verified structurally (18/18 clean batch matches, 61 smoke
+  batches and bilingual/region fields are verified structurally (18/18 clean batch matches, 62 smoke
   checks); photo-level recognition accuracy (single or multi item) is not measured. It is reported as such.
 - **Vision is the weak layer.** Plastic film vs. coated paper, transparent vs. coloured PET, and
   small or overlapping items in a multi-item photo are where recognition slips. The app's answer is

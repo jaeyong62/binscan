@@ -86,7 +86,7 @@ python3 eval/run_eval.py --photos photos/      # photos/01.jpg … 20.jpg
 python3 tests/smoke.py
 ```
 
-61개 검사: 규칙 파일 무결성, 26개 규칙 영어 필드 완전성·개수 일치, 7개 도시 안내·출처·override 완전성,
+62개 검사: 규칙 파일 무결성, 26개 규칙 영어 필드 완전성·개수 일치, 7개 도시 안내·출처·override 완전성,
 20품목 규칙 일치, 오염도 분기 양방향, 다중 품목 3판정·오염 토글·영어 품목명 매칭·5개 제한, 품목별
 `variants.clean/soiled`, 구 단일/신 다중 비전 응답 파싱, 도시별 투명페트병 판정 차이(한·영)·모든 override
 반영, `items` 지역 재판정, 깨진 유리, 모르는 품목(한·영), 타 지역 주의, 키 없는 데모 응답, `GET /api/meta`의

@@ -143,6 +143,12 @@ res = core.classify({"item_name": "우주선 연료 탱크"})
 check("모르는 품목 → 확인 필요(지어내지 않음)", res["category"] == "확인 필요" and res["rule_id"] is None)
 check("모르는 품목에 '확인 필요' 안내 포함", any("찾지 못했습니다" in s for s in res["steps"]))
 check("모르는 품목 영어 안내 포함", res.get("category_en") == "Needs Check" and any("No disposal rule" in s for s in res.get("steps_en", [])))
+res_chop = core.classify({"item_name": "나무젓가락"})
+check(
+    "규칙 없는 흔한 품목도 영어 표시 이름 제공",
+    res_chop.get("item_name_en") == "Wooden chopsticks" and any("Wooden chopsticks" in s for s in res_chop.get("steps_en", [])),
+    str(res_chop.get("item_name_en")),
+)
 
 # all five category labels in English
 label_samples = {

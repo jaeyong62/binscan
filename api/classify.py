@@ -81,6 +81,27 @@ MATERIAL_EN = {
     "PS": "PS",
 }
 
+# Display-only English names for common typed items that have no rule of their own.
+# Matching is never done against this map.
+ITEM_NAME_EN = {
+    "인식 불가": "Unrecognized",
+    "나무젓가락": "Wooden chopsticks",
+    "젓가락": "Chopsticks",
+    "일회용 숟가락": "Disposable spoon",
+    "빨대": "Straw",
+    "이쑤시개": "Toothpick",
+    "영수증": "Receipt",
+    "물티슈": "Wet wipe",
+    "기저귀": "Diaper",
+    "담배꽁초": "Cigarette butt",
+    "아이스팩": "Ice pack",
+    "알루미늄 호일": "Aluminum foil",
+    "비닐랩": "Plastic wrap",
+    "고무장갑": "Rubber gloves",
+    "스펀지": "Sponge",
+    "과일망": "Fruit net",
+}
+
 AMBIG_KO = "비슷한 품목이 있어 판정이 갈릴 수 있습니다 — 재질 표시를 확인해 주세요"
 AMBIG_EN = "Similar items exist, so the verdict may vary — check the material label"
 SOILED_GENERAL_KO = "오염이 심하면 재활용 대신 종량제로 배출해야 할 수 있습니다"
@@ -401,6 +422,8 @@ def _unknown_verdict(
 ) -> dict:
     """kind: 'unrecognized' | 'unknown'"""
     meta = rules["meta"]
+    if not name_en:
+        name_en = ITEM_NAME_EN.get(name, name)
     if kind == "unrecognized":
         steps = [
             "사진에서 품목을 확실히 알아보지 못했습니다",

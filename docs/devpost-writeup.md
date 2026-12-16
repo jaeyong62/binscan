@@ -128,7 +128,7 @@ recognition is a convenience, not a single point of failure.
   checks — comma-separated 3-item input, per-item contamination variants, 18/18 clean items in
   multi-item batches, English field parity across all 26 rules and 20 verdicts, and 7/7 distinct
   clear-PET verdicts across the seven cities (Korean and English).
-- **61 keyless smoke checks**, including the live HTTP surface of the dev server (multi-item POST,
+- **62 keyless smoke checks**, including the live HTTP surface of the dev server (multi-item POST,
   region re-judge, `/api/meta` region list, `index.html` KO|EN and region controls).
 - **Photo-level accuracy: ⚠️ __/20** with `python3 eval/run_eval.py --photos photos/` (same 20 items,
   one photo each) — reported separately, never merged with the number above.

@@ -9,19 +9,25 @@
  ┌─────────────────────────────┐        no photo → skip the model
  │ POST /api/classify          │
  │                             │
- │  1. identify  ──────────────┼──► Gemini (vision): item_name, materials[], confidence
- │     (model, live mode only) │        prompt: "answer JSON only", photo treated as data
+ │  1. identify  ──────────────┼──► Gemini (vision): array of ≤5 items {name, name_en,
+ │     (model, live mode only) │        material_candidates[], confidence}; old single object
+ │                             │        still accepted. typed input: comma-split ≤5 items.
+ │                             │        "answer JSON only", photo treated as data
  │                             │
- │  2. normalise + match ──────┼──► data/disposal_rules.json
- │     score = Σ(3+0.1·len)    │        keyword hit on item name
- │           + 1.0 per material│        material candidate hit
- │     best < 2.5 → unknown    │
- │     margin < 0.8 → ambiguous│
+ │  2. per item: normalise +   ─┼──► data/disposal_rules.json (26 rules + 7 city guides)
+ │     match                   │        score = Σ(3+0.1·len) + 1.0 per material
+ │                             │        (items_en used when the name has no Hangul)
+ │                             │        best < 2.5 → unknown; margin < 0.8 → ambiguous
+ │                             │        region override → city-specific steps/cautions/source
  │                             │
- │  3. apply contamination     │        rule.soiled exists?  → switch category/steps
- │  4. add cautions            │        ambiguous / local region / soiled-not-modelled
+ │  3. contamination variants  │        each item gets clean + soiled verdicts (ko + en);
+ │                             │        rule.soiled exists? → switch category/steps
+ │  4. add cautions + en text  │        ambiguous / unsupported region / soiled-not-modelled
  │                             │
- │  5. return verdict + provenance (rule id, source, rules_updated, region)
+ │  5. return items[] + top-level first-item mirror + provenance
+ │     (rule id, source/source_en, rules_updated, region, region_info, variants)
+ │     UI: KO|EN + per-item soiled toggle re-render instantly; region change re-posts
+ │     {items:[…]} to the keyless rule-engine path (no second vision call)
  └─────────────────────────────┘
         │
         ▼
@@ -38,10 +44,12 @@ problem. So:
 |---|---|
 | What is this object? | Gemini vision (fuzzy, tolerant, the part ML is good at) |
 | What material? | Gemini returns 2–3 candidates with confidence; the matcher uses all of them |
-| How is it disposed of? | 26 hand-written rules with steps, cautions, source |
+| How is it disposed of? | 26 hand-written bilingual rules with steps, cautions, source |
 | What if we don't know? | threshold → `확인 필요` (needs checking) + next steps, never a guess |
-| What if it's dirty? | the rule's optional `soiled` branch, chosen by one user toggle |
-| What if the district differs? | region field; non-default regions always carry "check your local office" |
+| What if it's dirty? | the rule's optional `soiled` branch, chosen per item (clean/soiled variants returned) |
+| What if the district differs? | 7 city guides with per-rule overrides (steps/cautions/source, ko+en) verified from official pages; unlisted regions carry "check your local office" |
+| What if the photo has several objects? | vision returns an array of ≤5 items; each item goes through the rule engine separately |
+| What if the user reads English? | every rule and verdict carries English fields; the UI switches instantly from data already loaded |
 
 This split is also what makes the project testable: the rule engine runs with no key, no network
 and no photos (`eval/run_eval.py`), so a judge can reproduce the numbers in 5 seconds.
@@ -55,7 +63,7 @@ and no photos (`eval/run_eval.py`), so a judge can reproduce the numbers in 5 se
 | `assets/style.css` | dark single-column mobile layout |
 | `api/classify.py` | `load_rules`, `score_rules`, `match_rule`, `call_gemini`, `classify`, `meta_response`, HTTP `handler` |
 | `api/meta.py` | Vercel function exposing the same `meta_response()` at `/api/meta` |
-| `data/disposal_rules.json` | the knowledge base (26 rules) |
+| `data/disposal_rules.json` | the knowledge base (26 bilingual rules + 7 city guides/overrides with sources) |
 | `dev_server.py` | local static server + `/api/classify` + `/api/meta` |
 | `eval/*` | 20-item test set, runner, recorded results |
 | `tests/smoke.py` | rule integrity, 20-item accuracy, branches, HTTP surface |

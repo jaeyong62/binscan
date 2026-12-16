@@ -1,10 +1,12 @@
 {
   "meta": {
-    "version": "0.3",
+    "version": "0.4",
     "updated": "2026-12-16",
     "region_default": "서울특별시",
     "source": "환경부 분리배출 가이드 및 지자체 안내 요약",
-    "note": "지자체별 수거 요일·방법이 다를 수 있습니다. 최종 확인은 관할 구청 생활폐기물 안내를 따르세요."
+    "note": "지자체별 수거 요일·방법이 다를 수 있습니다. 최종 확인은 관할 구청 생활폐기물 안내를 따르세요.",
+    "source_en": "Summary of Ministry of Environment separation guide and municipal guidance",
+    "note_en": "Collection days and methods can differ by municipality. For final confirmation, follow your district office's household waste guide."
   },
   "rules": [
     {
@@ -30,7 +32,25 @@
         "기름·소스가 코팅된 병은 재활용이 어려울 수 있음"
       ],
       "local_variation": true,
-      "source": "환경부 분리배출 가이드 · 투명 페트병"
+      "source": "환경부 분리배출 가이드 · 투명 페트병",
+      "title_en": "Clear PET bottle",
+      "items_en": [
+        "clear pet bottle",
+        "transparent pet bottle",
+        "water bottle",
+        "plastic water bottle",
+        "pet bottle"
+      ],
+      "steps_en": [
+        "Empty the contents and rinse once with water",
+        "Peel off the label and dispose of it separately as vinyl/film",
+        "Crush the bottle and close the cap before disposing"
+      ],
+      "cautions_en": [
+        "Coloured PET bottles go out as 'plastics'",
+        "Bottles coated with oil or sauce may be hard to recycle"
+      ],
+      "source_en": "Ministry of Environment separation guide · Clear PET bottle"
     },
     {
       "id": "pet-colored",
@@ -54,7 +74,23 @@
         "투명 페트병 전용 수거함에는 넣지 않는다"
       ],
       "local_variation": true,
-      "source": "환경부 분리배출 가이드 · 플라스틱류"
+      "source": "환경부 분리배출 가이드 · 플라스틱류",
+      "title_en": "Coloured PET bottle",
+      "items_en": [
+        "colored pet bottle",
+        "coloured pet bottle",
+        "cola bottle",
+        "soda bottle"
+      ],
+      "steps_en": [
+        "Empty the contents and rinse",
+        "Remove the label and cap",
+        "Dispose of it as plastics"
+      ],
+      "cautions_en": [
+        "Do not put it in the clear PET bottle collection bin"
+      ],
+      "source_en": "Ministry of Environment separation guide · Plastics"
     },
     {
       "id": "plastic-container",
@@ -86,10 +122,33 @@
         ],
         "cautions": [
           "기름때가 남은 용기는 재활용 선별 과정에서 걸러진다"
+        ],
+        "steps_en": [
+          "If it is too dirty to rinse, put it in the paid waste bag and dispose of it"
+        ],
+        "cautions_en": [
+          "Containers with residual grease are filtered out during recycling"
         ]
       },
       "local_variation": true,
-      "source": "환경부 분리배출 가이드 · 플라스틱류"
+      "source": "환경부 분리배출 가이드 · 플라스틱류",
+      "title_en": "Plastic container",
+      "items_en": [
+        "plastic container",
+        "plastic tub",
+        "side dish container",
+        "yogurt bottle",
+        "detergent bottle"
+      ],
+      "steps_en": [
+        "Empty the contents and rinse",
+        "Remove the label and cap and dispose of them separately",
+        "Dispose of it as plastics"
+      ],
+      "cautions_en": [
+        "Containers without a material mark (PP, PE, etc.) go in the paid waste bag"
+      ],
+      "source_en": "Ministry of Environment separation guide · Plastics"
     },
     {
       "id": "vinyl",
@@ -115,7 +174,25 @@
         "코팅된 과자 봉지는 종량제인 지역도 있음"
       ],
       "local_variation": true,
-      "source": "환경부 분리배출 가이드 · 비닐류"
+      "source": "환경부 분리배출 가이드 · 비닐류",
+      "title_en": "Vinyl / plastic film",
+      "items_en": [
+        "vinyl",
+        "plastic bag",
+        "snack wrapper",
+        "snack bag",
+        "ramen wrapper",
+        "parcel film"
+      ],
+      "steps_en": [
+        "Empty out all contents and foreign matter",
+        "Gather vinyl items together in a transparent bag and dispose"
+      ],
+      "cautions_en": [
+        "Vinyl stained with food is not recycled",
+        "Some districts put coated snack wrappers in the paid waste bag"
+      ],
+      "source_en": "Ministry of Environment separation guide · Vinyl/film"
     },
     {
       "id": "styrofoam",
@@ -139,7 +216,24 @@
         "깨진 조각은 비닐에 담아 종량제"
       ],
       "local_variation": true,
-      "source": "환경부 분리배출 가이드 · 스티로폼"
+      "source": "환경부 분리배출 가이드 · 스티로폼",
+      "title_en": "Styrofoam",
+      "items_en": [
+        "styrofoam",
+        "expanded polystyrene",
+        "packing foam",
+        "ice box",
+        "foam box"
+      ],
+      "steps_en": [
+        "Completely remove attached tape, stickers and shipping labels",
+        "Dispose of it clean in the styrofoam collection bin"
+      ],
+      "cautions_en": [
+        "Coloured or contaminated styrofoam goes in the paid waste bag",
+        "Broken pieces go in a bag in the paid waste bag"
+      ],
+      "source_en": "Ministry of Environment separation guide · Styrofoam"
     },
     {
       "id": "paper-box",
@@ -163,7 +257,23 @@
         "코팅된 광택 상자는 재활용이 어려울 수 있음"
       ],
       "local_variation": false,
-      "source": "환경부 분리배출 가이드 · 종이류"
+      "source": "환경부 분리배출 가이드 · 종이류",
+      "title_en": "Cardboard box",
+      "items_en": [
+        "cardboard box",
+        "shipping box",
+        "cardboard",
+        "paper box"
+      ],
+      "steps_en": [
+        "Remove all tape, shipping labels and metal staples",
+        "Flatten the box and dispose of it as paper"
+      ],
+      "cautions_en": [
+        "Soiled or wet boxes go in the paid waste bag",
+        "Glossy coated boxes may be hard to recycle"
+      ],
+      "source_en": "Ministry of Environment separation guide · Paper"
     },
     {
       "id": "paper-carton",
@@ -187,7 +297,24 @@
         "전용 수거함이 없으면 종량제인 지역도 있음"
       ],
       "local_variation": true,
-      "source": "환경부 분리배출 가이드 · 종이팩"
+      "source": "환경부 분리배출 가이드 · 종이팩",
+      "title_en": "Paper carton (milk/juice)",
+      "items_en": [
+        "milk carton",
+        "paper carton",
+        "juice carton",
+        "tetra pak",
+        "tetrapak"
+      ],
+      "steps_en": [
+        "Empty the contents and rinse with water",
+        "Let it dry, flatten it and put it in the carton collection bin"
+      ],
+      "cautions_en": [
+        "Do not mix with general paper",
+        "Some districts require the paid waste bag if there is no carton bin"
+      ],
+      "source_en": "Ministry of Environment separation guide · Paper cartons"
     },
     {
       "id": "paper-print",
@@ -210,7 +337,24 @@
         "젖은 종이는 재활용 불가"
       ],
       "local_variation": false,
-      "source": "환경부 분리배출 가이드 · 종이류"
+      "source": "환경부 분리배출 가이드 · 종이류",
+      "title_en": "Newspaper / printed paper",
+      "items_en": [
+        "newspaper",
+        "book",
+        "notebook",
+        "flyer",
+        "printing paper",
+        "copy paper"
+      ],
+      "steps_en": [
+        "Remove plastic covers, spiral bindings and metal staples",
+        "Tie it with string and dispose of it as paper"
+      ],
+      "cautions_en": [
+        "Wet paper cannot be recycled"
+      ],
+      "source_en": "Ministry of Environment separation guide · Paper"
     },
     {
       "id": "glass-bottle",
@@ -233,7 +377,23 @@
         "깨진 유리는 재활용 불가 — 아래 '깨진 유리' 안내 참고"
       ],
       "local_variation": true,
-      "source": "환경부 분리배출 가이드 · 유리병"
+      "source": "환경부 분리배출 가이드 · 유리병",
+      "title_en": "Glass bottle",
+      "items_en": [
+        "glass bottle",
+        "soju bottle",
+        "beer bottle",
+        "glass jar"
+      ],
+      "steps_en": [
+        "Remove the cap",
+        "Empty the contents and rinse",
+        "Put it in the glass collection bin"
+      ],
+      "cautions_en": [
+        "Broken glass cannot be recycled — see the 'broken glass' guidance below"
+      ],
+      "source_en": "Ministry of Environment separation guide · Glass bottle"
     },
     {
       "id": "glass-broken",
@@ -263,7 +423,25 @@
         "거울·도자기는 재활용되지 않는다"
       ],
       "local_variation": false,
-      "source": "환경부 분리배출 가이드 · 유리/도자기"
+      "source": "환경부 분리배출 가이드 · 유리/도자기",
+      "title_en": "Broken glass / mirror / ceramics",
+      "items_en": [
+        "broken glass",
+        "broken bottle",
+        "mirror",
+        "glass shard",
+        "ceramic",
+        "broken dish"
+      ],
+      "steps_en": [
+        "Wrap it in several layers of newspaper or thick paper",
+        "Mark it 'broken glass' and put it in the paid waste bag"
+      ],
+      "cautions_en": [
+        "Always wrap and label it so collectors are not injured",
+        "Mirrors and ceramics are not recycled"
+      ],
+      "source_en": "Ministry of Environment separation guide · Glass/ceramics"
     },
     {
       "id": "can-metal",
@@ -286,7 +464,24 @@
         "날카로운 부분은 신문지로 감싼다"
       ],
       "local_variation": false,
-      "source": "환경부 분리배출 가이드 · 캔류"
+      "source": "환경부 분리배출 가이드 · 캔류",
+      "title_en": "Aluminium / metal can",
+      "items_en": [
+        "aluminum can",
+        "aluminium can",
+        "beer can",
+        "soda can",
+        "beverage can",
+        "drink can"
+      ],
+      "steps_en": [
+        "Empty the contents and rinse",
+        "Crush it and dispose of it as cans"
+      ],
+      "cautions_en": [
+        "Wrap sharp edges in newspaper"
+      ],
+      "source_en": "Ministry of Environment separation guide · Cans"
     },
     {
       "id": "can-steel",
@@ -312,7 +507,24 @@
         "수거 방법은 지역마다 다르므로 관할 구청에 확인"
       ],
       "local_variation": true,
-      "source": "지자체 안내 · 가스용기"
+      "source": "지자체 안내 · 가스용기",
+      "title_en": "Steel can / butane gas / spray can",
+      "items_en": [
+        "tin can",
+        "steel can",
+        "butane gas",
+        "spray can",
+        "aerosol"
+      ],
+      "steps_en": [
+        "Completely empty butane gas and spray cans",
+        "According to your district's guidance, puncture and dispose of them or use a dedicated bin"
+      ],
+      "cautions_en": [
+        "Never crush them at home — risk of explosion",
+        "Collection methods vary by district — check with your local office"
+      ],
+      "source_en": "Local government guidance · Gas containers"
     },
     {
       "id": "battery",
@@ -334,7 +546,21 @@
         "부풀어 오른 배터리는 화재 위험이 있어 별도 보관 후 문의"
       ],
       "local_variation": false,
-      "source": "환경부 · 폐건전지 분리배출"
+      "source": "환경부 · 폐건전지 분리배출",
+      "title_en": "Battery",
+      "items_en": [
+        "battery",
+        "rechargeable battery",
+        "power bank"
+      ],
+      "steps_en": [
+        "Take it to a waste battery collection box at a community centre, apartment complex or large supermarket"
+      ],
+      "cautions_en": [
+        "Do not put it in the paid waste bag",
+        "Swollen batteries are a fire risk — store them separately and ask"
+      ],
+      "source_en": "Ministry of Environment · Waste battery separation"
     },
     {
       "id": "fluorescent",
@@ -355,7 +581,22 @@
         "깨진 형광등은 수은 노출 위험 — 마대에 넣어 표시 후 문의"
       ],
       "local_variation": true,
-      "source": "환경부 · 형광등 분리배출"
+      "source": "환경부 · 형광등 분리배출",
+      "title_en": "Fluorescent lamp / bulb",
+      "items_en": [
+        "fluorescent lamp",
+        "fluorescent light",
+        "light bulb",
+        "led bulb",
+        "bulb"
+      ],
+      "steps_en": [
+        "Keep it unbroken and take it to a fluorescent lamp collection box at a community centre or apartment complex"
+      ],
+      "cautions_en": [
+        "Broken fluorescent lamps carry a mercury exposure risk — bag, label and ask"
+      ],
+      "source_en": "Ministry of Environment · Fluorescent lamp separation"
     },
     {
       "id": "small-electronics",
@@ -379,7 +620,25 @@
         "배터리가 들어 있으면 대형 폐기물이 아닌 소형 수거함 우선"
       ],
       "local_variation": true,
-      "source": "환경부 · 폐전자제품 분리배출"
+      "source": "환경부 · 폐전자제품 분리배출",
+      "title_en": "Small electronics",
+      "items_en": [
+        "small electronics",
+        "small appliance",
+        "cell phone",
+        "smartphone",
+        "charger",
+        "earphones",
+        "cable",
+        "hair dryer"
+      ],
+      "steps_en": [
+        "Take it to a small electronics collection box at a community centre or apartment complex"
+      ],
+      "cautions_en": [
+        "If it contains a battery, use the small collection box first, not bulky waste"
+      ],
+      "source_en": "Ministry of Environment · Waste electronics separation"
     },
     {
       "id": "cup-noodle",
@@ -407,10 +666,31 @@
         "steps": [
           "헹구기 어렵다면 종량제 봉투에 담아 배출한다"
         ],
-        "cautions": []
+        "cautions": [],
+        "steps_en": [
+          "If rinsing is hard, put it in the paid waste bag and dispose of it"
+        ],
+        "cautions_en": []
       },
       "local_variation": true,
-      "source": "환경부 분리배출 가이드 · 플라스틱류"
+      "source": "환경부 분리배출 가이드 · 플라스틱류",
+      "title_en": "Cup noodle container",
+      "items_en": [
+        "cup noodle container",
+        "instant noodle container",
+        "ramen cup",
+        "cup ramen",
+        "instant food container"
+      ],
+      "steps_en": [
+        "Empty leftover broth and solids and rinse with water",
+        "Remove the label and lid and dispose of them separately",
+        "Dispose of it as plastics"
+      ],
+      "cautions_en": [
+        "It is not recycled if grease remains"
+      ],
+      "source_en": "Ministry of Environment separation guide · Plastics"
     },
     {
       "id": "delivery-container",
@@ -440,10 +720,33 @@
         ],
         "cautions": [
           "한 개의 오염된 용기가 같은 봉투의 재활용품을 오염시킨다"
+        ],
+        "steps_en": [
+          "If grease remains, put it in the paid waste bag and dispose of it"
+        ],
+        "cautions_en": [
+          "One dirty container contaminates the recyclables in the same bag"
         ]
       },
       "local_variation": true,
-      "source": "환경부 분리배출 가이드 · 일회용기"
+      "source": "환경부 분리배출 가이드 · 일회용기",
+      "title_en": "Delivery / takeout container",
+      "items_en": [
+        "delivery container",
+        "takeout container",
+        "disposable container",
+        "lunch box",
+        "chicken box",
+        "food container"
+      ],
+      "steps_en": [
+        "Empty out all food and rinse",
+        "If there is no grease, dispose of it as plastics or paper"
+      ],
+      "cautions_en": [
+        "Paper containers with residual grease are not recycled"
+      ],
+      "source_en": "Ministry of Environment separation guide · Single-use containers"
     },
     {
       "id": "toothbrush",
@@ -465,7 +768,21 @@
       ],
       "cautions": [],
       "local_variation": false,
-      "source": "환경부 분리배출 가이드 · 복합재질"
+      "source": "환경부 분리배출 가이드 · 복합재질",
+      "title_en": "Mixed-material items (toothbrush, pen, toy…)",
+      "items_en": [
+        "toothbrush",
+        "toothpaste tube",
+        "razor",
+        "ballpoint pen",
+        "toy"
+      ],
+      "steps_en": [
+        "Made of mixed materials, so recycling is difficult",
+        "Put it in the paid waste bag"
+      ],
+      "cautions_en": [],
+      "source_en": "Ministry of Environment separation guide · Mixed materials"
     },
     {
       "id": "mask",
@@ -485,7 +802,21 @@
         "재활용 수거함에 넣지 않는다"
       ],
       "local_variation": false,
-      "source": "환경부 · 마스크 분리배출"
+      "source": "환경부 · 마스크 분리배출",
+      "title_en": "Disposable mask",
+      "items_en": [
+        "mask",
+        "face mask",
+        "surgical mask",
+        "kf94"
+      ],
+      "steps_en": [
+        "Put it in the paid waste bag"
+      ],
+      "cautions_en": [
+        "Do not put it in the recycling bin"
+      ],
+      "source_en": "Ministry of Environment · Mask separation"
     },
     {
       "id": "medicine",
@@ -508,7 +839,23 @@
         "포장에서 알약을 빼서 배출"
       ],
       "local_variation": false,
-      "source": "환경부 · 폐의약품"
+      "source": "환경부 · 폐의약품",
+      "title_en": "Medical waste (medicine)",
+      "items_en": [
+        "waste medicine",
+        "expired medicine",
+        "medicine",
+        "pills",
+        "ointment"
+      ],
+      "steps_en": [
+        "Take it to a waste medicine collection box at a pharmacy or public health centre"
+      ],
+      "cautions_en": [
+        "Do not flush it down the drain or toilet",
+        "Take pills out of their packaging before disposing"
+      ],
+      "source_en": "Ministry of Environment · Waste medicine"
     },
     {
       "id": "oil",
@@ -530,7 +877,22 @@
         "수거함 위치는 관할 구청 안내 확인"
       ],
       "local_variation": true,
-      "source": "지자체 안내 · 폐식용유"
+      "source": "지자체 안내 · 폐식용유",
+      "title_en": "Used cooking oil",
+      "items_en": [
+        "used cooking oil",
+        "cooking oil",
+        "waste oil",
+        "frying oil"
+      ],
+      "steps_en": [
+        "Collect it in a PET bottle and take it to the used cooking oil collection point designated by your district"
+      ],
+      "cautions_en": [
+        "Do not pour it down the drain",
+        "Check your local office for the collection point location"
+      ],
+      "source_en": "Local government guidance · Used cooking oil"
     },
     {
       "id": "clothes",
@@ -567,7 +929,36 @@
         "젖은 옷은 말려서 배출"
       ],
       "local_variation": true,
-      "source": "환경부 · 의류 분리배출"
+      "source": "환경부 · 의류 분리배출",
+      "title_en": "Clothes / textiles",
+      "items_en": [
+        "clothes",
+        "clothing",
+        "shoes",
+        "bag",
+        "blanket",
+        "pants",
+        "shirt",
+        "t-shirt",
+        "dress",
+        "coat",
+        "jacket",
+        "hoodie",
+        "knit",
+        "socks",
+        "underwear",
+        "jeans",
+        "sweatshirt",
+        "padding"
+      ],
+      "steps_en": [
+        "Put them in a clothing collection bin",
+        "Soiled or torn clothes go out as used clothing"
+      ],
+      "cautions_en": [
+        "Dry wet clothes before disposing"
+      ],
+      "source_en": "Ministry of Environment · Clothing separation"
     },
     {
       "id": "umbrella",
@@ -589,7 +980,19 @@
         "대형 폐기물인 지역도 있으므로 관할 구청에 확인"
       ],
       "local_variation": true,
-      "source": "지자체 안내 · 복합재질"
+      "source": "지자체 안내 · 복합재질",
+      "title_en": "Umbrella",
+      "items_en": [
+        "umbrella"
+      ],
+      "steps_en": [
+        "If the ribs and fabric separate, dispose of the metal as scrap metal and the fabric in the paid waste bag",
+        "If they cannot be separated, put it in the paid waste bag"
+      ],
+      "cautions_en": [
+        "Some districts class it as bulky waste — check with your local office"
+      ],
+      "source_en": "Local government guidance · Mixed materials"
     },
     {
       "id": "food-waste",
@@ -610,7 +1013,21 @@
         "전용 봉투는 관할 구청 지정 판매점에서 구입"
       ],
       "local_variation": true,
-      "source": "환경부 · 음식물류 폐기물"
+      "source": "환경부 · 음식물류 폐기물",
+      "title_en": "Food waste",
+      "items_en": [
+        "food waste",
+        "leftover food",
+        "fruit peel",
+        "food scraps"
+      ],
+      "steps_en": [
+        "Drain the liquid and put it in a food-waste bag or bin"
+      ],
+      "cautions_en": [
+        "Buy food-waste bags at shops designated by your local office"
+      ],
+      "source_en": "Ministry of Environment · Food waste"
     },
     {
       "id": "insulation-foam",
@@ -636,7 +1053,24 @@
         "택배 완충재로 쓰인 스티로폼과 다르게 처리되는 경우가 많다"
       ],
       "local_variation": true,
-      "source": "지자체 안내 · 건축용 단열재"
+      "source": "지자체 안내 · 건축용 단열재",
+      "title_en": "Construction insulation foam (XPS)",
+      "items_en": [
+        "xps",
+        "extruded polystyrene",
+        "insulation board",
+        "insulation foam",
+        "rigid insulation"
+      ],
+      "steps_en": [
+        "Construction insulation (XPS) is not household recycling",
+        "Small amounts go in the paid waste bag; construction amounts go out as construction waste",
+        "Check your local office's waste guide for collection"
+      ],
+      "cautions_en": [
+        "It is often handled differently from styrofoam used as shipping cushioning"
+      ],
+      "source_en": "Local government guidance · Construction insulation"
     },
     {
       "id": "hat",
@@ -661,7 +1095,1227 @@
         "지자체에 따라 모자를 의류 수거함에 받는 곳도 있다"
       ],
       "local_variation": true,
-      "source": "지자체 안내 · 잡화류"
+      "source": "지자체 안내 · 잡화류",
+      "title_en": "Hat / cap",
+      "items_en": [
+        "hat",
+        "baseball cap",
+        "beanie",
+        "cap",
+        "sun cap"
+      ],
+      "steps_en": [
+        "Put it in the paid waste bag rather than the clothing bin",
+        "Hats with heavy sweat or stains are not recycled even after washing"
+      ],
+      "cautions_en": [
+        "Some districts accept hats in clothing collection bins"
+      ],
+      "source_en": "Local government guidance · Sundries"
+    }
+  ],
+  "regions": [
+    {
+      "id": "seoul",
+      "name": "서울특별시",
+      "name_en": "Seoul",
+      "updated": "2026-12-16",
+      "summary": "서울특별시는 단독주택·상가 투명페트병·비닐 요일제, 자치구별 음식물쓰레기 종량제(RFID·전용봉투), 종이팩 분리배출, 폐의약품 우체통 배출을 운영합니다.",
+      "summary_en": "Seoul runs a clear PET / vinyl day-of-week rule for detached houses and shops, district-level food-waste charging (RFID or dedicated bags), separate carton collection, and postbox drop-off for waste medicine.",
+      "notes": [
+        "단독주택·상가: 매주 목요일(목요일이 수거일이 아닌 자치구는 금요일)에 비닐·투명페트병만 각각 투명·반투명 봉투에 담아 배출하고, 나머지 재활용품은 다른 요일에 배출합니다. 공동주택은 투명페트병 전용 수거함에 배출합니다.",
+        "음식물쓰레기: 자치구·단지별로 RFID 종량기 또는 음식물 전용봉투·전용수거용기 방식을 운영하므로 거주 자치구 안내를 확인하세요.",
+        "종이팩: 일반 종이류와 섞지 말고 종이팩 전용 수거함에 배출합니다. 전용 수거함이 없으면 종이류와 구분되게 묶어 종이류 수거함에 배출합니다(자치구별 교환사업 상이).",
+        "폐의약품: 주민센터·구청·보건소·약국 전용 수거함 외에 우체통에도 배출할 수 있습니다(2023년 7월~, 알약·가루약만 해당, 물약·연고는 전용 수거함).",
+        "소형폐가전: 동주민센터·아파트 단지 내 전용 수거함에 배출하고, 5개 이상이면 무상방문수거(1599-0903)를 신청합니다.",
+        "배출 시간·요일은 자치구별로 다르므로 거주 자치구 안내를 확인하세요."
+      ],
+      "notes_en": [
+        "Detached houses and shops: put out vinyl and clear PET bottles separately in transparent/translucent bags on Thursdays (Fridays in districts whose collection day does not include Thursday); other recyclables go out on other days. Apartments use a dedicated clear PET bottle bin.",
+        "Food waste: districts and apartment complexes use either RFID weighing bins or dedicated food-waste bags/containers — check your district's guidance.",
+        "Cartons: keep them out of general paper and use the carton collection bin. If there is no carton bin, tie them separately from paper and put them in the paper bin (exchange schemes vary by district).",
+        "Waste medicine: drop it at collection boxes in community centres, district offices, public health centres and pharmacies, or in a postbox (since July 2023, pills and powder only; liquids and ointments must go to a collection box).",
+        "Small electronics: use the small-appliance bin at a community centre or apartment complex; for 5 or more items call free pickup (1599-0903).",
+        "Collection days and times vary by district — check your district office's guidance."
+      ],
+      "sources": [
+        {
+          "label": "서울특별시 · 공동주택 투명 페트병 분리배출 의무 시행",
+          "label_en": "Seoul Metropolitan Government · Clear PET separation",
+          "url": "https://news.seoul.go.kr/env/archives/510080",
+          "date": "2023-11-02"
+        },
+        {
+          "label": "서울특별시 · 알쓸분잡 #1 (폐의약품·종이팩)",
+          "label_en": "Seoul Metropolitan Government · Waste medicine & cartons",
+          "url": "https://news.seoul.go.kr/env/archives/558195",
+          "date": "2025-04-11"
+        },
+        {
+          "label": "서울특별시 · 폐의약품은 우체통과 전용 수거함에",
+          "label_en": "Seoul Metropolitan Government · Waste medicine drop-off",
+          "url": "https://news.seoul.go.kr/env/archives/563744",
+          "date": "2025-07-31"
+        },
+        {
+          "label": "서울특별시 · 음식물류 폐기물 배출요령",
+          "label_en": "Seoul Metropolitan Government · Food waste disposal",
+          "url": "https://mediahub.seoul.go.kr/archives/1285209",
+          "date": "2020-06-12"
+        },
+        {
+          "label": "강동구청 · 폐가전제품 배출안내",
+          "label_en": "Gangdong-gu · Appliance disposal guide",
+          "url": "https://gangdong.go.kr/web/newportal/contents/gdp_005_004_010_004_002",
+          "date": "2024-12-11"
+        }
+      ],
+      "overrides": {
+        "pet-clear": {
+          "steps": [
+            "내용물을 비우고 물로 한 번 헹군다",
+            "라벨을 떼어 비닐류로 따로 배출한다",
+            "찌그러뜨려 압축하고 뚜껑을 닫는다",
+            "공동주택은 투명페트병 전용 수거함에 배출하고, 단독주택·상가는 매주 목요일(목요일이 수거일이 아닌 자치구는 금요일)에 비닐과 각각 분리해 투명·반투명 봉투에 담아 배출한다"
+          ],
+          "steps_en": [
+            "Empty the contents and rinse once with water",
+            "Peel off the label and dispose of it separately as vinyl/film",
+            "Crush the bottle and close the cap",
+            "Apartments use the clear PET bottle bin; detached houses and shops put it out separately from vinyl in a transparent/translucent bag on Thursdays (Fridays in districts whose collection day does not include Thursday)"
+          ],
+          "cautions": [
+            "단독주택·상가의 목요일(또는 금요일)에는 비닐·투명페트병 외 재활용품을 함께 배출하지 않는다",
+            "색이 있는 페트병은 '플라스틱류'로 배출",
+            "기름·소스가 코팅된 병은 재활용이 어려울 수 있음"
+          ],
+          "cautions_en": [
+            "On the Thursday (or Friday) pickup in detached houses and shops, do not put out other recyclables together with vinyl and clear PET",
+            "Coloured PET bottles go out as 'plastics'",
+            "Bottles coated with oil or sauce may be hard to recycle"
+          ],
+          "source": "서울특별시 · 투명페트병 분리배출 안내",
+          "source_en": "Seoul Metropolitan Government · Clear PET bottle separation"
+        },
+        "vinyl": {
+          "steps": [
+            "내용물과 이물질을 완전히 비운다",
+            "비닐류끼리 모아 투명·반투명 봉투에 담는다",
+            "단독주택·상가는 매주 목요일(목요일이 수거일이 아닌 자치구는 금요일)에 다른 재활용품과 분리해 배출한다"
+          ],
+          "steps_en": [
+            "Empty out all contents and foreign matter",
+            "Gather vinyl items together in a transparent or translucent bag",
+            "Detached houses and shops put it out separately from other recyclables on Thursdays (Fridays in districts whose collection day does not include Thursday)"
+          ],
+          "cautions": [
+            "목요일(또는 금요일)에는 비닐·투명페트병만 배출한다",
+            "음식물이 묻은 비닐은 재활용되지 않음",
+            "코팅된 과자 봉지는 종량제인 지역도 있음"
+          ],
+          "cautions_en": [
+            "On the Thursday (or Friday) pickup only vinyl and clear PET bottles go out",
+            "Vinyl stained with food is not recycled",
+            "Some districts put coated snack wrappers in the paid waste bag"
+          ],
+          "source": "서울특별시 · 비닐류 분리배출 안내",
+          "source_en": "Seoul Metropolitan Government · Vinyl separation"
+        },
+        "paper-carton": {
+          "steps": [
+            "내용물을 비우고 물로 헹군다",
+            "말린 뒤 펼쳐서 일반 종이류와 섞지 않고 종이팩 전용 수거함에 배출한다",
+            "전용 수거함이 없으면 종이류와 구분할 수 있도록 묶어 종이류 수거함에 배출한다"
+          ],
+          "steps_en": [
+            "Empty the contents and rinse with water",
+            "Let it dry, flatten it and put it in the carton collection bin, separate from general paper",
+            "If there is no carton bin, tie it separately so it is distinguishable from paper and put it in the paper bin"
+          ],
+          "cautions": [
+            "자치구별 종이팩 교환사업(화장지·종량제봉투 등)을 운영하므로 문의",
+            "전용 수거함이 없을 때도 일반 종이류와 섞지 않는다"
+          ],
+          "cautions_en": [
+            "Each district runs its own carton exchange scheme (toilet paper, paid bags, etc.) — ask your district office",
+            "Never mix cartons with general paper even when there is no carton bin"
+          ],
+          "source": "서울특별시 · 종이팩 분리배출 안내",
+          "source_en": "Seoul Metropolitan Government · Paper carton separation"
+        },
+        "food-waste": {
+          "steps": [
+            "물기와 이물질을 최대한 제거한다",
+            "음식물 전용수거용기(RFID 종량기·대형감량기 등) 또는 음식물 종량제봉투에 담아 배출한다"
+          ],
+          "steps_en": [
+            "Remove as much moisture and foreign matter as possible",
+            "Dispose of it in a dedicated food-waste container (RFID weighing bin, etc.) or a food-waste paid bag"
+          ],
+          "cautions": [
+            "자치구·거주 유형(아파트/단독·다세대)별로 RFID·전용봉투 등 배출 방식이 달라 거주 자치구 안내 확인",
+            "전용 봉투는 관할 구청 지정 판매점에서 구입"
+          ],
+          "cautions_en": [
+            "Collection methods (RFID or dedicated bags) differ by district and housing type (apartment vs. house/villa) — check your district guidance",
+            "Buy dedicated bags at shops designated by your district office"
+          ],
+          "source": "서울특별시 · 음식물류 폐기물 배출요령",
+          "source_en": "Seoul Metropolitan Government · Food waste disposal"
+        },
+        "small-electronics": {
+          "steps": [
+            "동주민센터 또는 아파트 단지 내 소형 폐가전 전용 수거함에 배출한다",
+            "5개 이상 모으면 무상방문수거(1599-0903)를 신청한다"
+          ],
+          "steps_en": [
+            "Put it in the small-appliance collection bin at a community centre or apartment complex",
+            "For 5 or more items, request free pickup (1599-0903)"
+          ],
+          "cautions": [
+            "배터리가 들어 있으면 대형 폐기물이 아닌 소형 수거함 우선"
+          ],
+          "cautions_en": [
+            "If it contains a battery, use the small collection bin first, not bulky waste"
+          ],
+          "source": "서울특별시 자치구 안내 · 소형 폐가전",
+          "source_en": "Seoul district guidance · Small electronics"
+        },
+        "medicine": {
+          "steps": [
+            "약국·보건소·주민센터·구청의 폐의약품 전용 수거함에 배출한다",
+            "알약·가루약은 '폐의약품'이라고 표시해 밀봉한 뒤 우체통에도 배출할 수 있다(2023년 7월~)"
+          ],
+          "steps_en": [
+            "Take it to a waste medicine collection box at a pharmacy, public health centre, community centre or district office",
+            "Pills and powder can also go in a postbox after sealing them in a bag marked 'waste medicine' (since July 2023)"
+          ],
+          "cautions": [
+            "물약·시럽·연고는 우체통이 아닌 전용 수거함에 배출",
+            "하수구·변기에 버리지 않는다"
+          ],
+          "cautions_en": [
+            "Liquids, syrups and ointments must go to a collection box, not a postbox",
+            "Never flush medicine down the drain or toilet"
+          ],
+          "source": "서울특별시 · 폐의약품 배출 안내",
+          "source_en": "Seoul Metropolitan Government · Waste medicine drop-off"
+        }
+      }
+    },
+    {
+      "id": "busan",
+      "name": "부산광역시",
+      "name_en": "Busan",
+      "updated": "2026-12-16",
+      "summary": "부산광역시는 투명페트병·종이팩을 다른 재활용품과 분리 배출하고, 음식물류는 구·군별 전용용기·전용봉투·납부필증 등으로 배출합니다.",
+      "summary_en": "Busan separates clear PET bottles and paper cartons from other recyclables; food waste uses district-specific containers, bags or fee chips.",
+      "notes": [
+        "투명페트병은 비우고 헹군 뒤 라벨을 제거·압착해 뚜껑을 닫아 전용 수거함에 별도 배출합니다.",
+        "종이팩은 일반 종이류와 분리해 물로 헹궈 펼쳐 말린 뒤 묶어서 배출합니다.",
+        "음식물쓰레기는 물기를 최대한 짜서 구·군이 정한 전용용기 또는 전용봉투에 배출합니다. 구·군별로 납부필증 칩·전용봉투·RFID 방식과 배출요일이 다릅니다(예: 동구 일·화·목 19~23시, 납부필증 칩).",
+        "재활용품 배출요일·시간은 구·군별로 다릅니다(예: 동구 투명페트병 월요일, 종이류·종이팩·비닐·소형폐가전 수요일, 18~22시).",
+        "소형폐가전은 공동주택 수거함 또는 구·군 재활용품 수거일에 배출하고, 5개 이상이거나 대형폐가전과 함께면 무상방문수거(1599-0903)를 신청합니다.",
+        "폐의약품은 약국·보건소 등 수거함에 배출합니다. 부산시가 구·군별 수거함 위치·참여약국 현황을 공개합니다(2026-05-11)."
+      ],
+      "notes_en": [
+        "Clear PET bottles: empty, rinse, remove the label, crush and close the cap, then put them in a dedicated bin.",
+        "Paper cartons: separate from general paper, rinse with water, open out to dry, then tie and put out.",
+        "Food waste: drain as much liquid as possible and use the dedicated container or bag set by your district. Fee chips, dedicated bags and RFID systems differ by district (e.g. Dong-gu: Sun/Tue/Thu 19:00–23:00, fee chip).",
+        "Recyclable collection days and hours differ by district (e.g. Dong-gu: clear PET on Monday; paper, cartons, vinyl and small electronics on Wednesday, 18:00–22:00).",
+        "Small electronics: use the apartment collection bin or put them out on your district's recyclable day; for 5 or more items, or together with a large appliance, request free pickup (1599-0903).",
+        "Waste medicine: take it to a collection box at a pharmacy, public health centre, etc. Busan publishes collection-box locations and participating pharmacies by district (2026-05-11)."
+      ],
+      "sources": [
+        {
+          "label": "부산광역시 · 재활용품 분리배출",
+          "label_en": "Busan Metropolitan City · Recyclables separation",
+          "url": "https://www.busan.go.kr/depart/ahwastepolicy09",
+          "date": "2026-10-02"
+        },
+        {
+          "label": "부산광역시 · 음식물쓰레기 배출방법",
+          "label_en": "Busan Metropolitan City · Food waste disposal",
+          "url": "https://www.busan.go.kr/depart/ahwasteinfo03",
+          "date": "2025-09-25"
+        },
+        {
+          "label": "부산광역시 · 폐의약품 수거함 위치 및 참여약국 등 현황 안내",
+          "label_en": "Busan Metropolitan City · Waste medicine boxes & pharmacies",
+          "url": "https://www.busan.go.kr/nhot/1635326",
+          "date": "2026-05-11"
+        },
+        {
+          "label": "부산광역시 동구청 · 재활용종합정보",
+          "label_en": "Dong-gu, Busan · Recycling guide",
+          "url": "https://www.bsdonggu.go.kr/index.donggu?menuCd=DOM_000000104005008000",
+          "date": ""
+        },
+        {
+          "label": "부산광역시 동구청 · 음식물폐기물배출요령",
+          "label_en": "Dong-gu, Busan · Food waste guide",
+          "url": "https://www.bsdonggu.go.kr/index.donggu?menuCd=DOM_000000104005003000",
+          "date": ""
+        }
+      ],
+      "overrides": {
+        "pet-clear": {
+          "steps": [
+            "내용물을 깨끗이 비우고 헹군다",
+            "부착상표(라벨)를 제거한다",
+            "가능한 압착해 뚜껑을 닫아 투명페트병 전용 수거함에 별도 배출한다"
+          ],
+          "steps_en": [
+            "Empty the contents cleanly and rinse",
+            "Remove the label",
+            "Crush it as much as possible, close the cap and put it in the dedicated clear PET bin, separate from plastics"
+          ],
+          "cautions": [
+            "구·군별 재활용품 배출요일을 지킨다(예: 동구 월요일, 18~22시)",
+            "유색 페트병은 플라스틱류로 배출"
+          ],
+          "cautions_en": [
+            "Follow your district's recyclable collection day (e.g. Dong-gu: Monday, 18:00–22:00)",
+            "Coloured PET bottles go out as plastics"
+          ],
+          "source": "부산광역시 · 투명페트병 분리배출 안내",
+          "source_en": "Busan Metropolitan City · Clear PET bottle separation"
+        },
+        "vinyl": {
+          "steps": [
+            "내용물과 이물질을 완전히 비운다",
+            "흩날리지 않도록 투명·반투명 봉투에 담거나 묶는다",
+            "구·군별 배출요일에 맞춰 배출한다(예: 동구 수요일, 18~22시)"
+          ],
+          "steps_en": [
+            "Empty out all contents and foreign matter",
+            "Put it in a transparent or translucent bag or tie it so it does not blow away",
+            "Put it out on your district's collection day (e.g. Dong-gu: Wednesday, 18:00–22:00)"
+          ],
+          "cautions": [
+            "음식물 등 이물질이 묻은 비닐은 재활용되지 않음",
+            "구·군별 배출요일 확인"
+          ],
+          "cautions_en": [
+            "Vinyl stained with food is not recycled",
+            "Check your district's collection day"
+          ],
+          "source": "부산광역시 · 재활용품 분리배출",
+          "source_en": "Busan Metropolitan City · Recyclables separation"
+        },
+        "paper-carton": {
+          "steps": [
+            "내용물을 비우고 물로 헹군다",
+            "펼쳐서 말린 뒤 일반 종이류와 섞지 않고 묶어서 종이팩 전용 수거함에 배출한다"
+          ],
+          "steps_en": [
+            "Empty the contents and rinse with water",
+            "Open out to dry, then tie it and put it in the carton bin — never mixed with general paper"
+          ],
+          "cautions": [
+            "구·군별 종이류 배출일에 맞춰 배출(예: 동구 수요일)",
+            "일반 종이류와 섞으면 재활용되지 않음"
+          ],
+          "cautions_en": [
+            "Put it out on your district's paper collection day (e.g. Dong-gu: Wednesday)",
+            "Mixed with general paper it is not recycled"
+          ],
+          "source": "부산광역시 · 종이팩 분리배출 안내",
+          "source_en": "Busan Metropolitan City · Paper carton separation"
+        },
+        "food-waste": {
+          "steps": [
+            "물기를 최대한 짜고 이물질을 제거한다",
+            "구·군이 정한 전용용기 또는 전용봉투에 담아 배출한다"
+          ],
+          "steps_en": [
+            "Drain as much liquid as possible and remove foreign matter",
+            "Put it in the dedicated container or bag set by your district"
+          ],
+          "cautions": [
+            "구·군마다 납부필증 칩·전용봉투·RFID 방식과 배출요일이 다르다(예: 동구 일·화·목 19~23시)",
+            "전용용기·전용봉투 미사용 또는 혼합배출 시 5~10만원 과태료"
+          ],
+          "cautions_en": [
+            "Fee chips, dedicated bags, RFID and collection days all differ by district (e.g. Dong-gu: Sun/Tue/Thu 19:00–23:00)",
+            "Not using the dedicated container/bag or mixing waste can bring a fine of 50,000–100,000 KRW"
+          ],
+          "source": "부산광역시 · 음식물쓰레기 배출방법",
+          "source_en": "Busan Metropolitan City · Food waste disposal"
+        },
+        "small-electronics": {
+          "steps": [
+            "공동주택 소형폐가전 수거함 또는 구·군 재활용품 수거일(예: 동구 수요일)에 배출한다",
+            "5개 이상이거나 대형폐가전과 함께 배출하면 무상방문수거(1599-0903)를 신청한다"
+          ],
+          "steps_en": [
+            "Use the small-appliance bin in your apartment complex or put it out on your district's recyclable day (e.g. Dong-gu: Wednesday)",
+            "For 5 or more items, or together with a large appliance, request free pickup (1599-0903)"
+          ],
+          "cautions": [
+            "구·군별 재활용품 배출요일 확인",
+            "배터리가 들어 있으면 대형 폐기물이 아닌 소형 수거함 우선"
+          ],
+          "cautions_en": [
+            "Check your district's recyclable collection day",
+            "If it contains a battery, use the small collection bin first, not bulky waste"
+          ],
+          "source": "부산광역시 동구청 · 재활용종합정보",
+          "source_en": "Dong-gu, Busan · Recycling guide"
+        },
+        "medicine": {
+          "steps": [
+            "약국·보건소 등 구·군이 안내한 폐의약품 수거함에 배출한다",
+            "알약은 포장지를 제거해 내용물만, 가루약은 포장지 그대로 배출한다",
+            "물약·시럽은 한 병에 모아 새지 않게 밀봉해 배출한다"
+          ],
+          "steps_en": [
+            "Take it to a waste medicine collection box at a pharmacy or public health centre listed by your district",
+            "Pills: remove the packaging and collect only the pills; powder: put it out in its sachet",
+            "Liquids and syrups: gather in one bottle, seal it so it does not leak, then dispose"
+          ],
+          "cautions": [
+            "안약·연고류는 겉 종이박스를 분리하고 용기째 배출",
+            "수거함 위치·참여약국은 부산시 안내(2026-05-11) 확인"
+          ],
+          "cautions_en": [
+            "Eye drops and ointments: remove the outer carton and dispose of the container as is",
+            "Check Busan's notice (2026-05-11) for collection-box locations and participating pharmacies"
+          ],
+          "source": "부산광역시 · 폐의약품 적정배출 안내",
+          "source_en": "Busan Metropolitan City · Waste medicine disposal"
+        }
+      }
+    },
+    {
+      "id": "incheon",
+      "name": "인천광역시",
+      "name_en": "Incheon",
+      "updated": "2026-12-16",
+      "summary": "인천광역시는 투명페트병 5단계 분리배출, 음식물 전용용기·전용봉투, 2026년부터 소형까지 확대된 폐가전 무상수거, 2027년부터 의무관리대상 공동주택 종이팩 별도 배출을 시행합니다.",
+      "summary_en": "Incheon uses a five-step clear PET routine, dedicated food-waste containers or bags, free appliance collection expanded to small appliances in 2026, and mandatory carton separation for managed apartments from 2027.",
+      "notes": [
+        "투명페트병: 비우기·헹구기·라벨 제거·압착·뚜껑 닫기 후 투명페트병 전용 수거함에 별도 배출합니다.",
+        "음식물쓰레기: 전용 수거용기 또는 음식물 전용봉투에 담아 배출합니다. 뼈·껍데기·씨·양파/옥수수 껍질은 종량제 봉투로 배출합니다.",
+        "종이팩: 일반 폐지와 섞지 말고 종이팩 전용 수거함에 배출합니다. 2027년 1월 1일부터 의무관리대상 공동주택은 종이팩 별도 분리배출이 의무화됩니다.",
+        "폐가전: 2026년부터 소형 가전까지 전 품목 무상수거로 확대되었습니다. 공동주택·행정복지센터 폐가전 전용 수거함은 수량과 관계없이 무료이고, 대형 폐가전 방문수거 신청 시 중·소형도 함께 배출할 수 있습니다(1599-0903).",
+        "폐의약품: 약국·보건소 등 지정된 수거 장소를 이용하고, 2차 포장재는 분리해 내용물만 배출합니다.",
+        "규격 쓰레기봉투는 지역별로 달라 거주 구 안내를 확인하세요."
+      ],
+      "notes_en": [
+        "Clear PET bottles: empty, rinse, remove the label, crush, close the cap, then put them in the dedicated clear PET bin.",
+        "Food waste: use a dedicated container or food-waste bag. Bones, shells, fruit stones and onion/corn husks go in the paid waste bag.",
+        "Cartons: keep them out of general paper and use the carton bin. From 1 January 2027, managed apartment complexes must separate cartons.",
+        "Appliances: free collection expanded to all appliances including small ones in 2026. Collection bins at apartments and community centres are free with no quantity limit; small appliances can also go out together with a large-appliance pickup request (1599-0903).",
+        "Waste medicine: use designated collection points at pharmacies, public health centres, etc., and separate outer packaging so only the medicine goes in.",
+        "Standard paid bags differ by district — check your district's guidance."
+      ],
+      "sources": [
+        {
+          "label": "인천광역시 · 알고 보면 쉬운 헷갈리는 분리배출 5가지",
+          "label_en": "Incheon Metropolitan City · 5 confusing separation items",
+          "url": "https://www.incheon.go.kr/recycle/RC100903/3094393",
+          "date": "2026-11-10"
+        },
+        {
+          "label": "인천광역시 · 인천 생활쓰레기&재활용 안내",
+          "label_en": "Incheon Metropolitan City · Household waste & recycling",
+          "url": "https://www.incheon.go.kr/infohub/HUB060901/3083791",
+          "date": "2026-07-30"
+        },
+        {
+          "label": "인천광역시 · 의무관리대상 공동주택 종이팩 별도 배출",
+          "label_en": "Incheon Metropolitan City · Carton separation for apartments",
+          "url": "https://www.incheon.go.kr/recycle/RC100502/3096197",
+          "date": "2026-11-26"
+        },
+        {
+          "label": "인천광역시 · 폐가전 무상수거 전 품목 확대",
+          "label_en": "Incheon Metropolitan City · Free appliance collection expanded",
+          "url": "https://www.incheon.go.kr/recycle/RC100300/3069041",
+          "date": "2026-04-22"
+        },
+        {
+          "label": "인천광역시 · 쓰레기 분리배출요령",
+          "label_en": "Incheon Metropolitan City · Separation guide",
+          "url": "https://www.incheon.go.kr/IC010101/view?nttNo=618",
+          "date": "2013-10-12"
+        },
+        {
+          "label": "인천광역시 · 약은 이곳에 버려주세요",
+          "label_en": "Incheon Metropolitan City · Waste medicine",
+          "url": "https://www.incheon.go.kr/moo/MOO020101/2093554",
+          "date": "2022-07-29"
+        }
+      ],
+      "overrides": {
+        "pet-clear": {
+          "steps": [
+            "내용물을 완전히 비운다",
+            "헹군 뒤 라벨을 제거한다",
+            "찌그러뜨려 압축하고 뚜껑을 닫아 투명페트병 전용 수거함에 배출한다"
+          ],
+          "steps_en": [
+            "Empty the contents completely",
+            "Rinse and remove the label",
+            "Crush it, close the cap and put it in the dedicated clear PET bin"
+          ],
+          "cautions": [
+            "유색 페트병·투명 플라스틱 용기·1회용 테이크아웃컵은 플라스틱류로 배출",
+            "기름·소스가 코팅된 병은 재활용이 어려울 수 있음"
+          ],
+          "cautions_en": [
+            "Coloured PET bottles, clear plastic containers and takeaway cups go out as plastics",
+            "Bottles coated with oil or sauce may be hard to recycle"
+          ],
+          "source": "인천광역시 · 투명페트병 분리배출 안내",
+          "source_en": "Incheon Metropolitan City · Clear PET bottle separation"
+        },
+        "paper-carton": {
+          "steps": [
+            "내용물을 비우고 물로 헹군다",
+            "일반 폐지와 섞지 않고 종이팩 전용 수거함에 배출한다",
+            "전용 수거함이 없는 경우 다른 재활용품과 함께 배출한다"
+          ],
+          "steps_en": [
+            "Empty the contents and rinse with water",
+            "Put it in the carton collection bin, separate from general paper",
+            "If there is no dedicated carton bin, put it out with other recyclables"
+          ],
+          "cautions": [
+            "2027년 1월 1일부터 의무관리대상 공동주택은 종이팩 별도 분리배출 의무화",
+            "일반 종이류와 섞으면 재활용되지 않는다"
+          ],
+          "cautions_en": [
+            "From 1 January 2027, managed apartment complexes must separate cartons",
+            "Mixed with general paper it is not recycled"
+          ],
+          "source": "인천광역시 · 종이팩 분리배출 안내",
+          "source_en": "Incheon Metropolitan City · Paper carton separation"
+        },
+        "food-waste": {
+          "steps": [
+            "물기를 충분히 제거하고 이물질을 분리한다",
+            "음식물 전용 수거용기 또는 음식물 전용봉투에 담아 배출한다"
+          ],
+          "steps_en": [
+            "Remove moisture thoroughly and separate foreign matter",
+            "Put it in a dedicated food-waste container or food-waste bag"
+          ],
+          "cautions": [
+            "뼈·조개 껍데기·과일씨·견과류 껍데기·양파·옥수수 껍질은 종량제 봉투로 배출",
+            "규격 쓰레기봉투는 지역별로 달라 거주 구 안내 확인"
+          ],
+          "cautions_en": [
+            "Bones, shells, fruit stones, nut shells and onion/corn husks go in the paid waste bag",
+            "Standard paid bags differ by district — check your district guidance"
+          ],
+          "source": "인천광역시 · 음식물쓰레기 배출 안내",
+          "source_en": "Incheon Metropolitan City · Food waste disposal"
+        },
+        "small-electronics": {
+          "steps": [
+            "공동주택·행정복지센터 등에 설치된 폐가전 전용 수거함에 수량 제한 없이 무료로 배출한다",
+            "대형 폐가전을 무상방문수거(1599-0903)로 신청할 때 중·소형 폐가전도 함께 배출할 수 있다"
+          ],
+          "steps_en": [
+            "Put it in the appliance collection bin at an apartment complex or community centre — free with no quantity limit",
+            "Small appliances can go out together when you request a large-appliance free pickup (1599-0903)"
+          ],
+          "cautions": [
+            "분리 가능한 배터리는 폐배터리 전용 수거함에 따로, 내장형은 제품 그대로 배출",
+            "가능하면 전원을 완전히 방전해 배출"
+          ],
+          "cautions_en": [
+            "Detachable batteries go in the battery bin; built-in batteries stay in the device",
+            "Dispose of devices fully discharged where possible"
+          ],
+          "source": "인천광역시 · 폐가전 무상수거 전 품목 확대",
+          "source_en": "Incheon Metropolitan City · Free appliance collection expanded"
+        },
+        "medicine": {
+          "steps": [
+            "약국·보건소 등 지정된 폐의약품 수거함에 배출한다",
+            "약국 포장의 2차 포장재는 분리하고 내용물만 배출한다"
+          ],
+          "steps_en": [
+            "Take it to a designated waste medicine collection box at a pharmacy, public health centre, etc.",
+            "Remove outer packaging and dispose of the medicine only"
+          ],
+          "cautions": [
+            "하수구·변기에 버리지 않는다",
+            "포장에서 알약을 빼서 배출"
+          ],
+          "cautions_en": [
+            "Never flush medicine down the drain or toilet",
+            "Take pills out of their packaging before disposing"
+          ],
+          "source": "인천광역시 · 폐의약품 배출 안내",
+          "source_en": "Incheon Metropolitan City · Waste medicine disposal"
+        }
+      }
+    },
+    {
+      "id": "daegu",
+      "name": "대구광역시",
+      "name_en": "Daegu",
+      "updated": "2026-12-16",
+      "summary": "대구광역시는 단독주택·상가 투명페트병·폐비닐 분리배출 요일제를 시행하고, 종이팩을 종이류와 분리 배출하며, 일반주택 음식물쓰레기는 전용용기+납부필증으로 배출합니다.",
+      "summary_en": "Daegu runs a day-of-week rule for clear PET and waste vinyl in detached houses and shops, separates cartons from paper, and charges detached-household food waste by container plus fee sticker.",
+      "notes": [
+        "투명페트병·폐비닐(단독주택·상가): 화·목·일 배출지역은 화요일, 월·수·금 배출지역은 수요일 배출합니다. 그 외 재활용품은 나머지 요일(목·일 또는 월·금)에 배출합니다. 공동주택은 전용 수거함에 수시 배출합니다.",
+        "종이팩은 내용물을 비우고 헹군 뒤 종이류와 혼합하지 않게 별도 배출합니다.",
+        "음식물쓰레기: 일반주택·상가는 전용용기에 납부필증을 부착해 동별 배출요일 밤 8시~새벽 2시에 배출합니다(예: 북구). 공동주택은 2012년부터 단지별·세대별 종량제를 시행합니다.",
+        "소형폐가전: 동행정복지센터 소형가전 분리수거함에 배출하거나, 5개 이상이면 무상방문수거(1599-0903)를 신청합니다.",
+        "폐의약품: 동 행정복지센터·구청·약국·보건소의 수거함에 배출합니다(예: 북구). 알약은 밀봉 봉투에 모아, 물약은 한 병에 모아 밀봉해 배출합니다."
+      ],
+      "notes_en": [
+        "Clear PET and waste vinyl (detached houses and shops): in zones collecting Tue/Thu/Sun put them out on Tuesday; in zones collecting Mon/Wed/Fri put them out on Wednesday. Other recyclables go out on the remaining days (Thu/Sun or Mon/Fri). Apartments use dedicated bins anytime.",
+        "Paper cartons: empty, rinse, then put them out separately — never mixed with general paper.",
+        "Food waste: detached houses and shops put it in a dedicated container with a fee sticker on their neighbourhood's collection day, 20:00–02:00 (e.g. Buk-gu). Apartments have used complex- or household-level charging since 2012.",
+        "Small electronics: use the small-appliance bin at a community centre, or request free pickup (1599-0903) for 5 or more items.",
+        "Waste medicine: drop it at a community centre, district office, pharmacy or public health centre (e.g. Buk-gu). Pills go in a sealed bag; liquid medicine is gathered in one bottle and sealed."
+      ],
+      "sources": [
+        {
+          "label": "대구광역시 · 투명페트병 분리배출",
+          "label_en": "Daegu Metropolitan City · Clear PET separation",
+          "url": "https://www.daegu.go.kr/env/index.do?menu_id=00938311",
+          "date": "2026-01-27"
+        },
+        {
+          "label": "대구광역시 · 분리수거 품목 및 배출요령",
+          "label_en": "Daegu Metropolitan City · Recyclable items & rules",
+          "url": "https://www.daegu.go.kr/env/index.do?menu_id=00001319",
+          "date": "2026-01-27"
+        },
+        {
+          "label": "대구광역시 · 음식물류폐기물 감량 및 자원화",
+          "label_en": "Daegu Metropolitan City · Food waste",
+          "url": "https://www.daegu.go.kr/env/index.do?menu_id=00001320",
+          "date": "2026-01-27"
+        },
+        {
+          "label": "대구광역시 북구 · 음식물쓰레기 분리배출 안내",
+          "label_en": "Buk-gu, Daegu · Food waste guide",
+          "url": "https://www.buk.daegu.kr/index.do?menu_id=00001793",
+          "date": "2026-08-26"
+        },
+        {
+          "label": "대구광역시 북구 · 생활계 유해폐기물(폐의약품)",
+          "label_en": "Buk-gu, Daegu · Waste medicine",
+          "url": "https://www.buk.daegu.kr/index.do?menu_id=00003941",
+          "date": "2025-01-23"
+        }
+      ],
+      "overrides": {
+        "pet-clear": {
+          "steps": [
+            "내용물을 비우고 라벨을 제거한다",
+            "찌그러뜨려 압축하고 뚜껑을 닫는다",
+            "공동주택은 투명페트병 전용 수거함에 수시 배출하고, 단독주택·상가는 지정요일(화·목·일 배출지역은 화요일, 월·수·금 배출지역은 수요일)에 폐비닐과 함께 배출한다"
+          ],
+          "steps_en": [
+            "Empty the contents and remove the label",
+            "Crush it and close the cap",
+            "Apartments use the dedicated clear PET bin anytime; detached houses and shops put it out with waste vinyl on the designated day (Tuesday in Tue/Thu/Sun zones, Wednesday in Mon/Wed/Fri zones)"
+          ],
+          "cautions": [
+            "지정요일에는 투명페트병·폐비닐만 배출하고 나머지 재활용품은 다른 요일에 배출",
+            "유색 페트병·투명 플라스틱 용기·테이크아웃컵은 플라스틱류로 배출"
+          ],
+          "cautions_en": [
+            "Only clear PET and waste vinyl go out on the designated day; other recyclables go out on other days",
+            "Coloured PET, clear plastic containers and takeaway cups go out as plastics"
+          ],
+          "source": "대구광역시 · 투명페트병 분리배출",
+          "source_en": "Daegu Metropolitan City · Clear PET bottle separation"
+        },
+        "vinyl": {
+          "steps": [
+            "내용물을 완전히 비우고 이물질을 제거한다",
+            "차곡차곡 쌓아 묶는다",
+            "단독주택·상가는 지정요일(화·목·일 지역은 화요일, 월·수·금 지역은 수요일)에 투명페트병과 함께 배출한다"
+          ],
+          "steps_en": [
+            "Empty out all contents and remove foreign matter",
+            "Stack it neatly and tie it",
+            "Detached houses and shops put it out with clear PET on the designated day (Tuesday in Tue/Thu/Sun zones, Wednesday in Mon/Wed/Fri zones)"
+          ],
+          "cautions": [
+            "음식물 등 이물질이 묻은 봉지류는 재활용 불가",
+            "지정요일 외에는 배출하지 않는다"
+          ],
+          "cautions_en": [
+            "Wrappers stained with food cannot be recycled",
+            "Do not put it out on days other than the designated day"
+          ],
+          "source": "대구광역시 · 투명페트병·폐비닐 분리배출 요일제",
+          "source_en": "Daegu Metropolitan City · PET & vinyl day-of-week rule"
+        },
+        "paper-carton": {
+          "steps": [
+            "내용물을 비우고 가급적 물로 헹군다",
+            "종이류와 섞지 않고 별도로 모아 배출한다"
+          ],
+          "steps_en": [
+            "Empty the contents and rinse with water where possible",
+            "Collect separately from general paper and put it out"
+          ],
+          "cautions": [
+            "일반 종이류와 혼합 배출하지 않는다",
+            "전용 수거함이 없으면 구·군 안내 확인"
+          ],
+          "cautions_en": [
+            "Do not mix cartons with general paper",
+            "If there is no carton bin, check your district guidance"
+          ],
+          "source": "대구광역시 · 분리수거 품목 및 배출요령",
+          "source_en": "Daegu Metropolitan City · Recyclable items & rules"
+        },
+        "food-waste": {
+          "steps": [
+            "물기를 제거하고 이물질을 분리한다",
+            "일반주택·상가는 전용용기에 담아 납부필증을 부착해 동별 배출요일 밤 8시~새벽 2시에 문전 배출한다",
+            "공동주택은 단지별·세대별 종량제 방식으로 배출한다"
+          ],
+          "steps_en": [
+            "Drain liquid and separate foreign matter",
+            "Detached houses and shops put it in a dedicated container with a fee sticker and place it outside on their neighbourhood's collection day, 20:00–02:00",
+            "Apartments use the complex-level or household-level charging system"
+          ],
+          "cautions": [
+            "전용용기 외 용기·혼합배출 시 20만원 이하 과태료",
+            "배출요일·수거일은 구·군별로 다를 수 있어 확인"
+          ],
+          "cautions_en": [
+            "Using another container or mixing waste can bring a fine of up to 200,000 KRW",
+            "Collection days can differ by district — check locally"
+          ],
+          "source": "대구광역시 · 음식물류 폐기물 배출 안내",
+          "source_en": "Daegu Metropolitan City · Food waste disposal"
+        },
+        "small-electronics": {
+          "steps": [
+            "동행정복지센터 소형가전 분리수거함에 배출한다",
+            "5개 이상 모으면 무상방문수거(1599-0903)를 신청한다"
+          ],
+          "steps_en": [
+            "Put it in the small-appliance bin at a community centre",
+            "For 5 or more items, request free pickup (1599-0903)"
+          ],
+          "cautions": [
+            "배터리가 들어 있으면 대형 폐기물이 아닌 소형 수거함 우선",
+            "원형이 훼손된 제품은 무상방문수거 불가"
+          ],
+          "cautions_en": [
+            "If it contains a battery, use the small collection bin first, not bulky waste",
+            "Crushed or broken items are not eligible for free pickup"
+          ],
+          "source": "대구광역시 · 분리수거 품목 및 배출요령",
+          "source_en": "Daegu Metropolitan City · Recyclable items & rules"
+        },
+        "medicine": {
+          "steps": [
+            "동 행정복지센터·구청·약국·보건소의 폐의약품 수거함에 배출한다",
+            "알약은 밀봉되는 봉투에 모아서, 가루약은 포장지 그대로 배출한다",
+            "물약·시럽은 한 병에 모아 새지 않게 밀봉해 배출한다"
+          ],
+          "steps_en": [
+            "Take it to a waste medicine collection box at a community centre, district office, pharmacy or public health centre",
+            "Pills: gather in a sealable bag; powder: put out in its sachet",
+            "Liquids and syrups: gather in one bottle, seal it so it does not leak, then dispose"
+          ],
+          "cautions": [
+            "안약·연고는 겉 종이박스만 분리하고 용기째 배출",
+            "하수구·변기에 버리지 않는다"
+          ],
+          "cautions_en": [
+            "Eye drops and ointments: remove the outer carton and dispose of the container as is",
+            "Never flush medicine down the drain or toilet"
+          ],
+          "source": "대구광역시 북구 · 생활계 유해폐기물 안내",
+          "source_en": "Buk-gu, Daegu · Household hazardous waste guide"
+        }
+      }
+    },
+    {
+      "id": "daejeon",
+      "name": "대전광역시",
+      "name_en": "Daejeon",
+      "updated": "2026-12-16",
+      "summary": "대전광역시는 투명페트병 별도 분리배출, 음식물류 전용 수거용기(또는 음식물용 종량제봉투) 배출, 2027년부터 종이팩 별도 분리배출 의무화를 시행·예고합니다.",
+      "summary_en": "Daejeon separates clear PET bottles, uses dedicated food-waste bins (or food-waste paid bags), and has announced mandatory carton separation from 2027.",
+      "notes": [
+        "투명페트병: 비우고 라벨을 제거한 뒤 압착해 뚜껑을 닫아 전용 수거함에 별도 배출합니다.",
+        "음식물쓰레기: 단독주택은 음식물용 종량제봉투에 담아 전용 수거용기에, 공동주택은 전용 수거용기에 배출합니다. 수거 전일 일몰 후 배출합니다.",
+        "종이팩: 종이류와 분리해 전용 수거함에 배출하고, 전용함이 없으면 종이류와 구분되게 묶어 종이류 수거함에 배출합니다. 2027년부터 별도 분리배출이 의무화됩니다(2026-10-06 안내).",
+        "재활용품: 수거일 전일 저녁부터 수거일 새벽까지 품목별 투명봉투에 담아 배출합니다(예: 중구).",
+        "소형폐가전: 동 행정복지센터 소형가전 분리수거함에 배출하거나 무상수거(1599-0903)를 신청합니다.",
+        "폐의약품: 약국·보건소·행정복지센터 수거함에 배출합니다."
+      ],
+      "notes_en": [
+        "Clear PET bottles: empty, remove the label, crush, close the cap and put them in a dedicated bin.",
+        "Food waste: detached houses put it in a food-waste paid bag and then in the dedicated bin; apartments use the dedicated bin. Put it out after sunset the day before collection.",
+        "Cartons: separate from paper and use the carton bin; if there is no carton bin, tie them apart from paper and use the paper bin. Separate collection becomes mandatory in 2027 (noticed 2026-10-06).",
+        "Recyclables: put them out in clear bags sorted by item from the evening before collection until dawn on collection day (e.g. Jung-gu).",
+        "Small electronics: use the small-appliance bin at a community centre or request free pickup (1599-0903).",
+        "Waste medicine: drop it at a collection box in a pharmacy, public health centre or community centre."
+      ],
+      "sources": [
+        {
+          "label": "대전광역시 · 투명페트병 별도 분리배출 안내",
+          "label_en": "Daejeon Metropolitan City · Clear PET separation",
+          "url": "https://www.daejeon.go.kr/drh/board/boardNormalView.do?boardId=normal_0096&menuSeq=1631&ntatcSeq=1445430020&pageIndex=29",
+          "date": "2023-12-06"
+        },
+        {
+          "label": "대전광역시 · 종이팩 별도 배출 2027년 의무화",
+          "label_en": "Daejeon Metropolitan City · Carton separation mandatory in 2027",
+          "url": "https://www.daejeon.go.kr/drh/administration/board/boardGalleryView.do?boardId=gallery_0019&menuSeq=4637&ntatcSeq=1524017589&pageIndex=1",
+          "date": "2026-10-06"
+        },
+        {
+          "label": "대전광역시 중구 · 재활용품배출",
+          "label_en": "Jung-gu, Daejeon · Recyclables",
+          "url": "https://www.djjunggu.go.kr/kr/sub06_05_09_05.do",
+          "date": "2024-11-26"
+        },
+        {
+          "label": "대전광역시 · 음식물쓰레기 배출요령",
+          "label_en": "Daejeon Metropolitan City · Food waste guide",
+          "url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2075",
+          "date": ""
+        },
+        {
+          "label": "대전광역시 공식블로그 · 분리배출 요령 안내",
+          "label_en": "Daejeon Metropolitan City official blog · Separation guide",
+          "url": "https://m.blog.naver.com/storydaejeon/223863013383",
+          "date": "2025-05-12"
+        },
+        {
+          "label": "대전광역시 · 폐의약품 수거 안내",
+          "label_en": "Daejeon Metropolitan City · Waste medicine",
+          "url": "https://www.daejeon.go.kr/seesaw/policyProposeDetail.do?sugstSeq=3332",
+          "date": "2021-07-12"
+        }
+      ],
+      "overrides": {
+        "pet-clear": {
+          "steps": [
+            "내용물을 깨끗이 비우고 라벨을 제거한다",
+            "찌그러뜨려 압축하고 뚜껑을 닫아 전용 수거함에 별도 배출한다"
+          ],
+          "steps_en": [
+            "Empty the contents cleanly and remove the label",
+            "Crush it, close the cap and put it in the dedicated collection bin"
+          ],
+          "cautions": [
+            "유색 페트병은 플라스틱류와 함께 배출",
+            "기름·소스가 코팅된 병은 재활용이 어려울 수 있음"
+          ],
+          "cautions_en": [
+            "Coloured PET bottles go out with plastics",
+            "Bottles coated with oil or sauce may be hard to recycle"
+          ],
+          "source": "대전광역시 · 투명페트병 별도 분리배출 안내",
+          "source_en": "Daejeon Metropolitan City · Clear PET separation"
+        },
+        "paper-carton": {
+          "steps": [
+            "내용물을 비우고 물로 헹군 뒤 말린다",
+            "빨대·비닐 등 다른 재질을 제거한다",
+            "다른 종이류와 섞지 않고 종이팩 전용 수거함에 배출한다(전용함이 없으면 종이류와 구분되게 묶어 종이류 수거함에 배출)"
+          ],
+          "steps_en": [
+            "Empty the contents, rinse with water and let it dry",
+            "Remove straws, vinyl and other materials",
+            "Put it in the carton bin, never mixed with general paper (if there is no carton bin, tie it apart from paper and use the paper bin)"
+          ],
+          "cautions": [
+            "2027년부터 종이팩 별도 분리배출 의무화(대전광역시, 2026-10-06 안내)",
+            "일반 종이류와 섞지 않는다"
+          ],
+          "cautions_en": [
+            "Separate carton collection becomes mandatory in 2027 (Daejeon, noticed 2026-10-06)",
+            "Never mix cartons with general paper"
+          ],
+          "source": "대전광역시 · 종이팩 분리배출 안내",
+          "source_en": "Daejeon Metropolitan City · Paper carton separation"
+        },
+        "food-waste": {
+          "steps": [
+            "물기를 빼고 이물질을 제거한다",
+            "단독주택은 음식물용 종량제봉투에 담아 전용 수거용기에, 공동주택은 전용 수거용기에 배출한다"
+          ],
+          "steps_en": [
+            "Drain liquid and remove foreign matter",
+            "Detached houses put it in a food-waste paid bag and then in the dedicated bin; apartments use the dedicated bin"
+          ],
+          "cautions": [
+            "수거 전일 일몰 후 배출(금·토요일 제외)",
+            "음식물용 봉투·수거용기·스티커 등 세부 방식은 거주 구·동 안내 확인"
+          ],
+          "cautions_en": [
+            "Put it out after sunset the day before collection (not on Friday or Saturday)",
+            "Bag, container or sticker details vary — check your district/neighbourhood guidance"
+          ],
+          "source": "대전광역시 · 음식물쓰레기 배출요령",
+          "source_en": "Daejeon Metropolitan City · Food waste guide"
+        },
+        "small-electronics": {
+          "steps": [
+            "동 행정복지센터 소형가전 분리수거함에 배출한다",
+            "분리수거함이 없거나 수량이 많으면 무상수거(1599-0903)를 신청한다"
+          ],
+          "steps_en": [
+            "Put it in the small-appliance bin at a community centre",
+            "If there is no bin or you have many items, request free pickup (1599-0903)"
+          ],
+          "cautions": [
+            "배터리가 들어 있으면 대형 폐기물이 아닌 소형 수거함 우선",
+            "대형폐가전은 1599-0903 또는 www.15990903.or.kr로 무상수거 신청"
+          ],
+          "cautions_en": [
+            "If it contains a battery, use the small collection bin first, not bulky waste",
+            "For large appliances call 1599-0903 or use www.15990903.or.kr"
+          ],
+          "source": "대전광역시 중구 · 재활용품배출 안내",
+          "source_en": "Jung-gu, Daejeon · Recyclables guide"
+        },
+        "medicine": {
+          "steps": [
+            "약국·보건소·행정복지센터의 폐의약품 수거함에 배출한다"
+          ],
+          "steps_en": [
+            "Take it to a waste medicine collection box at a pharmacy, public health centre or community centre"
+          ],
+          "cautions": [
+            "하수구·변기에 버리지 않는다",
+            "포장에서 알약을 빼서 배출"
+          ],
+          "cautions_en": [
+            "Never flush medicine down the drain or toilet",
+            "Take pills out of their packaging before disposing"
+          ],
+          "source": "대전광역시 · 폐의약품 배출 안내",
+          "source_en": "Daejeon Metropolitan City · Waste medicine"
+        }
+      }
+    },
+    {
+      "id": "gwangju",
+      "name": "광주광역시",
+      "name_en": "Gwangju",
+      "updated": "2026-12-16",
+      "summary": "광주광역시는 투명페트병·종이팩을 별도로 배출하고, 음식물류는 단독주택 전용용기+수수료 스티커, 공동주택 전용용기 또는 세대별 RFID로 운영합니다.",
+      "summary_en": "Gwangju separates clear PET bottles and cartons; food waste uses a fee-stickered container for detached houses and either a shared container or household RFID for apartments.",
+      "notes": [
+        "투명페트병: 비우고 라벨을 제거한 뒤 압착해 뚜껑을 닫아 전용 수거함 또는 투명·반투명 봉투에 별도 배출합니다.",
+        "종이팩: 내용물을 비우고 헹군 뒤 말려 종이팩 전용 수거함에 배출합니다. 전용함이 없으면 종이류와 구분되게 묶어 종이류 수거함에 배출합니다.",
+        "음식물쓰레기: 단독주택·소형음식점은 전용수거용기(3·6·15·120L)에 수수료 스티커를 부착해 배출하고, 공동주택은 전용용기(120L) 또는 세대별 RFID 종량기에 배출합니다.",
+        "음식물쓰레기 단독주택 수거일은 월~금이며 일요일·공휴일은 수거하지 않습니다.",
+        "일반 생활폐기물은 구·동별 수거일 전날 저녁 8시~수거일 새벽 6시까지 문전 배출합니다(예: 서구).",
+        "소형폐가전은 아파트·동 행정복지센터·판매대리점 등 소형가전 분리수거함에 배출하고, 5개 이상이거나 대형가전과 함께면 무상방문수거(1599-0903)를 신청합니다.",
+        "폐의약품은 약국·보건소·동 주민센터 수거함에 배출합니다. 포장재를 제거하고 내용물만, 남은 물약은 한 병에 모아 배출합니다."
+      ],
+      "notes_en": [
+        "Clear PET bottles: empty, remove the label, crush, close the cap and put them in a dedicated bin or a transparent/translucent bag, separate from other recyclables.",
+        "Cartons: empty, rinse and dry, then use the carton bin. If there is no carton bin, tie them apart from paper and put them in the paper bin.",
+        "Food waste: detached houses and small restaurants use a dedicated container (3/6/15/120 L) with a fee sticker; apartments use a shared 120 L container or household RFID weighing bins.",
+        "Detached-household food waste is collected Monday–Friday (no collection on Sundays or public holidays).",
+        "General household waste is placed outside from 20:00 the evening before collection until 06:00 on collection day, on your district's schedule (e.g. Seo-gu).",
+        "Small electronics: use the small-appliance bin at an apartment complex, community centre or dealer; for 5 or more items, or together with a large appliance, request free pickup (1599-0903).",
+        "Waste medicine: drop it at a pharmacy, public health centre or community centre collection box; remove packaging and dispose of the medicine only, gathering liquid medicine in one bottle."
+      ],
+      "sources": [
+        {
+          "label": "광주광역시 · 재활용 자원",
+          "label_en": "Gwangju Metropolitan City · Recyclable resources",
+          "url": "https://www.gwangju.go.kr/envi/contentsView.do?pageId=envi246",
+          "date": ""
+        },
+        {
+          "label": "광주광역시 · 음식물 쓰레기",
+          "label_en": "Gwangju Metropolitan City · Food waste",
+          "url": "https://www.gwangju.go.kr/envi/contentsView.do?pageId=envi247",
+          "date": ""
+        },
+        {
+          "label": "광주광역시 · 폐가전무상방문수거",
+          "label_en": "Gwangju Metropolitan City · Free appliance pickup",
+          "url": "https://www.gwangju.go.kr/envi/contentsView.do?pageId=envi240",
+          "date": ""
+        },
+        {
+          "label": "광주광역시 서구청 · 생활폐기물 배출/수거",
+          "label_en": "Seo-gu, Gwangju · Household waste",
+          "url": "https://www.seogu.gwangju.kr/menu.es?mid=a10308010100",
+          "date": "2024-02-14"
+        },
+        {
+          "label": "광주광역시 서구청 · 폐의약품 처리요령",
+          "label_en": "Seo-gu, Gwangju · Waste medicine",
+          "url": "https://www.seogu.gwangju.kr/menu.es?mid=a10308010400",
+          "date": "2024-02-14"
+        }
+      ],
+      "overrides": {
+        "pet-clear": {
+          "steps": [
+            "내용물을 비우고 물로 헹군다",
+            "라벨을 떼어낸다",
+            "찌그러뜨려 압축하고 뚜껑을 닫아 전용 수거함 또는 투명·반투명 봉투에 별도 배출한다"
+          ],
+          "steps_en": [
+            "Empty the contents and rinse with water",
+            "Remove the label",
+            "Crush it, close the cap and put it in the dedicated bin or a transparent/translucent bag, separate from other recyclables"
+          ],
+          "cautions": [
+            "전용 수거함이 없으면 투명·반투명 봉투에 담아 배출",
+            "색이 있는 페트병은 플라스틱류로 배출"
+          ],
+          "cautions_en": [
+            "If there is no dedicated bin, put it out in a transparent/translucent bag",
+            "Coloured PET bottles go out as plastics"
+          ],
+          "source": "광주광역시 · 재활용 자원",
+          "source_en": "Gwangju Metropolitan City · Recyclable resources"
+        },
+        "paper-carton": {
+          "steps": [
+            "내용물을 비우고 물로 헹군 뒤 말린다",
+            "빨대·비닐 등 다른 재질을 제거한다",
+            "종이팩 전용 수거함에 다른 종이류와 섞지 않고 배출한다(전용함이 없으면 종이류와 구분되게 묶어 종이류 수거함에 배출)"
+          ],
+          "steps_en": [
+            "Empty the contents, rinse with water and let it dry",
+            "Remove straws, vinyl and other materials",
+            "Put it in the carton bin, separate from general paper (if there is no carton bin, tie it apart from paper and use the paper bin)"
+          ],
+          "cautions": [
+            "전용 수거함이 없으면 종이류와 구분해 묶어 배출",
+            "일반 종이류와 섞지 않는다"
+          ],
+          "cautions_en": [
+            "If there is no carton bin, tie cartons separately from paper",
+            "Never mix cartons with general paper"
+          ],
+          "source": "광주광역시 · 재활용 자원",
+          "source_en": "Gwangju Metropolitan City · Recyclable resources"
+        },
+        "food-waste": {
+          "steps": [
+            "물기를 빼고 이물질을 제거한다",
+            "단독주택·소형음식점은 전용수거용기(3·6·15·120L)에 담아 수수료 스티커를 부착하고, 공동주택은 전용용기(120L) 또는 세대별 RFID 종량기에 배출한다"
+          ],
+          "steps_en": [
+            "Drain liquid and remove foreign matter",
+            "Detached houses and small restaurants use a dedicated container (3/6/15/120 L) with a fee sticker; apartments use a shared 120 L container or household RFID weighing bins"
+          ],
+          "cautions": [
+            "단독주택은 월~금 수거(일요일·공휴일 미수거)",
+            "공동주택 RFID 수수료는 kg당 95원(광주광역시 안내)"
+          ],
+          "cautions_en": [
+            "Detached houses are collected Monday–Friday (no collection on Sundays or public holidays)",
+            "Apartment RFID fees are 95 KRW per kg (Gwangju guidance)"
+          ],
+          "source": "광주광역시 · 음식물 쓰레기",
+          "source_en": "Gwangju Metropolitan City · Food waste"
+        },
+        "small-electronics": {
+          "steps": [
+            "아파트·동 행정복지센터·판매대리점 등에 설치된 소형가전 분리수거함에 배출한다",
+            "5개 이상이거나 대형폐가전과 함께 배출하면 무상방문수거(1599-0903)를 신청한다"
+          ],
+          "steps_en": [
+            "Put it in a small-appliance bin at an apartment complex, community centre or dealer",
+            "For 5 or more items, or together with a large appliance, request free pickup (1599-0903)"
+          ],
+          "cautions": [
+            "소형가전 5개 미만 단독배출은 방문수거 불가 — 분리수거함 이용",
+            "배터리가 들어 있으면 대형 폐기물이 아닌 소형 수거함 우선"
+          ],
+          "cautions_en": [
+            "Free pickup is not available for fewer than 5 small items alone — use a collection bin",
+            "If it contains a battery, use the small collection bin first, not bulky waste"
+          ],
+          "source": "광주광역시 · 폐가전무상방문수거",
+          "source_en": "Gwangju Metropolitan City · Free appliance pickup"
+        },
+        "medicine": {
+          "steps": [
+            "약국·보건소·동 주민센터(행정복지센터)의 폐의약품 수거함에 배출한다",
+            "약 포장재를 제거하고 내용물만 배출한다"
+          ],
+          "steps_en": [
+            "Take it to a waste medicine collection box at a pharmacy, public health centre or community centre",
+            "Remove packaging and dispose of the medicine only"
+          ],
+          "cautions": [
+            "남은 물약은 시럽 병 한 개에 모아 배출",
+            "건강기능식품은 일반쓰레기로 배출"
+          ],
+          "cautions_en": [
+            "Gather leftover liquid medicine in one syrup bottle",
+            "Health supplements are not medicine — put them in the paid waste bag"
+          ],
+          "source": "광주광역시 서구청 · 폐의약품 처리요령",
+          "source_en": "Seo-gu, Gwangju · Waste medicine guide"
+        }
+      }
+    },
+    {
+      "id": "suwon",
+      "name": "수원시",
+      "name_en": "Suwon",
+      "updated": "2026-12-16",
+      "summary": "수원시는 투명페트병 별도 배출·무인회수기, 종이팩 전용 수거함·교환사업, 공동주택 RFID 음식물 종량제(100세대 이상), 소형 폐가전 내 집 앞 맞춤수거를 운영합니다.",
+      "summary_en": "Suwon separates clear PET bottles and runs unmanned reward machines, collects cartons in dedicated bins with an exchange scheme, uses RFID food-waste bins for apartments of 100+ households, and offers doorstep small-appliance pickup for eligible apartments.",
+      "notes": [
+        "투명페트병: 공동주택 2020-12-25, 단독주택 2021-12-25부터 별도 배출합니다. 비우고 헹군 뒤 라벨을 제거·압착하고 뚜껑을 닫아 전용 수거함에 배출합니다.",
+        "투명페트병 무인회수기: 오이스터 에이블 5대 운영(투명페트병 1개당 10포인트). 페트몬 15대는 2026-11-30 운영 종료되었습니다.",
+        "종이팩: 전용 수거함에 별도 배출하고, 1kg을 화장지 1롤·종량제봉투 등으로 교환합니다(동 행정복지센터 등). 2027년 1월 1일부터 의무관리대상 공동주택은 종이팩 별도 분리배출이 의무화됩니다.",
+        "음식물쓰레기: 수분·이물질 제거 후 종량제봉투 또는 전용수거용기에 배출합니다. 공동주택 100세대 이상은 RFID 세대별 종량제, 미설치 단지는 납부필증 방식을 운영합니다.",
+        "단독주택 등 생활쓰레기 배출시간은 오후 8시~다음날 오전 5시이며, 재활용품·대형폐기물 수거일은 동·구역별로 다릅니다.",
+        "소형폐가전: 5개 이상은 폐가전 무상방문수거(1599-0903)를 신청하고, 의무관리대상 공동주택은 '내 집 앞 맞춤수거'를 신청해 정기 배출할 수 있습니다."
+      ],
+      "notes_en": [
+        "Clear PET bottles: separate collection since 25 Dec 2020 for apartments and 25 Dec 2021 for detached houses. Empty, rinse, remove the label, crush, close the cap and put it in the dedicated bin.",
+        "Clear PET reward machines: 5 Oyster Able machines operating (10 points per clear PET bottle); the 15 PETMON machines ended operation on 30 Nov 2026.",
+        "Cartons: use the dedicated carton bin and exchange 1 kg for a roll of toilet paper, a paid bag, etc. (at community centres and other points). From 1 Jan 2027, managed apartment complexes must separate cartons.",
+        "Food waste: remove moisture and foreign matter, then use a paid bag or dedicated bin. Apartments of 100+ households use household RFID charging; complexes without RFID use fee stickers.",
+        "Household waste collection hours for detached houses are 20:00–05:00; recyclable and bulky-waste days differ by neighbourhood and zone.",
+        "Small electronics: for 5 or more items request free appliance pickup (1599-0903); managed apartment complexes can apply for regular doorstep collection."
+      ],
+      "sources": [
+        {
+          "label": "수원시 · 재활용분리배출",
+          "label_en": "Suwon City · Recycling separation",
+          "url": "https://www.suwon.go.kr/sw-www/deptHome/dep_env/env_03/env_03_09.jsp",
+          "date": "2026-07-07"
+        },
+        {
+          "label": "수원시 · 생활쓰레기 배출",
+          "label_en": "Suwon City · Household waste",
+          "url": "https://www.suwon.go.kr/sw-www/deptHome/dep_env/env_03/env_03_11/env_03_01.jsp",
+          "date": "2026-01-30"
+        },
+        {
+          "label": "수원시 · 음식물종량제",
+          "label_en": "Suwon City · Food waste charging",
+          "url": "https://www.suwon.go.kr/sw-www/deptHome/dep_env/env_03/env_03_08.jsp",
+          "date": "2021-11-03"
+        },
+        {
+          "label": "수원시 · 투명페트병 무인회수기",
+          "label_en": "Suwon City · Clear PET reward machines",
+          "url": "http://www.suwon.go.kr/sw-www/deptHome/dep_env/env_03/env_04_07.jsp",
+          "date": "2026-12-10"
+        },
+        {
+          "label": "수원시 · 공동주택 종이팩 별도 분리배출 의무화 안내",
+          "label_en": "Suwon City · Carton separation for apartments",
+          "url": "https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1043&seq=20261214103644597",
+          "date": "2026-12-14"
+        },
+        {
+          "label": "수원시 · 중·소형 폐가전 내 집 앞 맞춤수거 안내",
+          "label_en": "Suwon City · Doorstep small appliance pickup",
+          "url": "https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1042&seq=20250717110855508",
+          "date": "2025-07-17"
+        }
+      ],
+      "overrides": {
+        "pet-clear": {
+          "steps": [
+            "내용물을 비우고 물로 헹군다",
+            "라벨을 제거한다",
+            "찌그러뜨려 압축하고 뚜껑을 닫아 투명페트병 전용 수거함에 배출한다"
+          ],
+          "steps_en": [
+            "Empty the contents and rinse with water",
+            "Remove the label",
+            "Crush it, close the cap and put it in the dedicated clear PET bin"
+          ],
+          "cautions": [
+            "유색 페트병·투명 과일 용기·계란판은 일반 플라스틱류로 배출",
+            "투명페트병 무인회수기(오이스터 에이블 5대, 1개당 10포인트) 이용 가능 — 페트몬 15대는 2026-11-30 운영 종료",
+            "기름·소스가 코팅된 병은 재활용이 어려울 수 있음"
+          ],
+          "cautions_en": [
+            "Coloured PET bottles, clear fruit containers and egg trays go out as general plastics",
+            "Clear PET reward machines available (5 Oyster Able units, 10 points per bottle; the 15 PETMON units ended 30 Nov 2026)",
+            "Bottles coated with oil or sauce may be hard to recycle"
+          ],
+          "source": "수원시 · 재활용분리배출",
+          "source_en": "Suwon City · Recycling separation"
+        },
+        "paper-carton": {
+          "steps": [
+            "내용물을 비우고 물로 헹군다",
+            "말린 뒤 빨대 등 다른 재질을 제거한다",
+            "종이팩 전용 수거함에 별도 배출한다"
+          ],
+          "steps_en": [
+            "Empty the contents and rinse with water",
+            "Let it dry and remove straws and other materials",
+            "Put it in the dedicated carton bin"
+          ],
+          "cautions": [
+            "종이팩 1kg을 화장지 1롤·종량제봉투 등으로 교환(동 행정복지센터 등)",
+            "2027년 1월 1일부터 의무관리대상 공동주택은 종이팩 별도 분리배출 의무화"
+          ],
+          "cautions_en": [
+            "Exchange 1 kg of cartons for a roll of toilet paper, a paid bag, etc. (community centres and other points)",
+            "From 1 Jan 2027, managed apartment complexes must separate cartons"
+          ],
+          "source": "수원시 · 재활용분리배출",
+          "source_en": "Suwon City · Recycling separation"
+        },
+        "food-waste": {
+          "steps": [
+            "이물질과 수분을 제거한다",
+            "종량제봉투 또는 전용 수거용기에 담아 배출한다(공동주택 100세대 이상은 RFID 세대별 종량제, 미설치 단지는 납부필증 방식)"
+          ],
+          "steps_en": [
+            "Remove foreign matter and moisture",
+            "Put it in a paid bag or dedicated bin (apartments of 100+ households use household RFID; complexes without RFID use fee stickers)"
+          ],
+          "cautions": [
+            "공동주택 RFID 미설치 단지는 납부필증을 부착해 배출",
+            "전용 봉투·수거용기·납부필증은 수원시 쓰레기 규격봉투 판매점에서 구입"
+          ],
+          "cautions_en": [
+            "Complexes without RFID attach a fee sticker to the container",
+            "Buy bags, containers and fee stickers at Suwon's standard bag retailers"
+          ],
+          "source": "수원시 · 음식물종량제",
+          "source_en": "Suwon City · Food waste charging"
+        },
+        "small-electronics": {
+          "steps": [
+            "5개 이상 모은 소형폐가전은 폐가전 무상방문수거(1599-0903)로 배출한다",
+            "의무관리대상 공동주택은 '내 집 앞 맞춤수거'를 신청해 정기 배출할 수 있다"
+          ],
+          "steps_en": [
+            "For 5 or more small appliances, use free appliance pickup (1599-0903)",
+            "Managed apartment complexes can apply for regular doorstep collection"
+          ],
+          "cautions": [
+            "원형 훼손 제품·가구·악기·전기장판은 무상수거 불가",
+            "배터리가 들어 있으면 소형 수거함 우선"
+          ],
+          "cautions_en": [
+            "Crushed items, furniture, musical instruments and electric blankets are not eligible for free pickup",
+            "If it contains a battery, use the small collection bin first"
+          ],
+          "source": "수원시 · 폐가전 무상방문수거 안내",
+          "source_en": "Suwon City · Free appliance pickup"
+        }
+      }
     }
   ]
 }

@@ -43,7 +43,8 @@ class DevHandler(SimpleHTTPRequestHandler):
         length = int(self.headers.get("Content-Length") or 0)
         try:
             payload = json.loads(self.rfile.read(length) or b"{}")
-            if not payload.get("image_base64") and not str(payload.get("item_name") or "").strip():
+            has_items = isinstance(payload.get("items"), list) and bool(payload.get("items"))
+            if not payload.get("image_base64") and not str(payload.get("item_name") or "").strip() and not has_items:
                 self._json(400, {"error": "image_base64 또는 item_name이 필요합니다"})
                 return
             self._json(200, classify_mod.classify(payload))

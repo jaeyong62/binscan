@@ -7,6 +7,7 @@
 - 저장소: https://github.com/jaeyong62/binscan
 - **라이브: https://binscan-jaeyong62.vercel.app** (Vercel, 환경변수 `GEMINI_API_KEY` 설정됨)
 - **데모 영상(일부 공개):** https://youtu.be/isXeoOOh_7w
+- **Devpost 제출 페이지:** https://devpost.com/software/binscan-three-seconds-before-you-throw
 - 대회: Arbiter Hacks V1 (Arbiter / Devpost) — https://arbiter-hacks-v1.devpost.com/
 - **제출 마감: 2026-12-21 14:00 KST**
 - 자격: 만 13세+ 학생만, 1~4인(솔로 가능), 참가비 없음

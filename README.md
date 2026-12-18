@@ -6,6 +6,7 @@
 **Repository:** https://github.com/jaeyong62/binscan · Korean version: [README.ko.md](README.ko.md)
 **Live:** https://binscan-jaeyong62.vercel.app
 **Demo video (unlisted):** https://youtu.be/isXeoOOh_7w
+**Devpost:** https://devpost.com/software/binscan-three-seconds-before-you-throw
 
 ---
 
